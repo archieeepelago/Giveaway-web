@@ -4,86 +4,227 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Archie'pelago — Giveaway Hub</title>
-  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="icon" type="image/png" href="giveaway-icon.png" />
+  <link rel="apple-touch-icon" href="giveaway-icon.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-pink: #FFF5F8;
-      --bg-pink-2: #FFE4EE;
       --berry: #4A2036;
       --berry-soft: #7A4961;
       --accent: #D83162;
+      --pink-soft: #FFE4EE;
+      --cream: #FFF9EE;
       --border: #F5B8CE;
       --gold: #FFE066;
     }
     * { box-sizing: border-box; }
     body {
-      font-family: 'Nunito', 'Quicksand', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at 12% 10%, #FFE4EE 0%, #FFF5F8 45%, #FFFDF7 100%);
+      font-family: 'Plus Jakarta Sans', 'Nunito', system-ui, -apple-system, sans-serif;
+      background: #FFF6FA;
       color: var(--berry);
       min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
     }
-    .grid-bg {
+
+    /* Dreamy multi-layered pastel aura background */
+    .dreamy-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(255, 209, 227, 0.72) 0%, transparent 44%),
+        radial-gradient(circle at 88% 18%, rgba(255, 236, 179, 0.58) 0%, transparent 42%),
+        radial-gradient(circle at 78% 82%, rgba(233, 216, 253, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 18% 85%, rgba(255, 224, 204, 0.55) 0%, transparent 42%),
+        linear-gradient(160deg, #FFF5F9 0%, #FFFBF2 50%, #FFF3F8 100%);
+    }
+    .dreamy-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
       background-image:
-        linear-gradient(to right, rgba(216, 49, 98, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(216, 49, 98, 0.05) 1px, transparent 1px);
-      background-size: 28px 28px;
+        radial-gradient(rgba(216, 49, 98, 0.11) 1.25px, transparent 1.25px);
+      background-size: 24px 24px;
+      mask-image: radial-gradient(circle at center, black 55%, transparent 100%);
     }
-    .sweet-card {
-      background: rgba(255, 255, 255, 0.94);
-      border: 2px solid var(--border);
-      box-shadow: 0 12px 30px -12px rgba(216, 49, 98, 0.18);
+    .aura-blob {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(48px);
+      opacity: 0.55;
+      animation: floatBlob 12s ease-in-out infinite alternate;
     }
-    .sweet-btn {
-      background: linear-gradient(135deg, #D83162 0%, #F06292 100%);
-      color: #fff;
-      box-shadow: 0 8px 20px -6px rgba(216, 49, 98, 0.45);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    .blob-1 { width: 290px; height: 290px; background: #FFB8D2; top: -60px; left: -60px; }
+    .blob-2 { width: 260px; height: 260px; background: #FFE699; top: 18%; right: -70px; animation-delay: -4s; }
+    .blob-3 { width: 300px; height: 300px; background: #DFC8FF; bottom: -80px; left: 20%; animation-delay: -7s; }
+    @keyframes floatBlob {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(24px, -28px, 0) scale(1.08); }
     }
-    .sweet-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 24px -6px rgba(216, 49, 98, 0.55); }
-    .sweet-btn:active { transform: translateY(0); }
-    .sweet-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
-    .timer-box {
-      background: linear-gradient(180deg, #4A2036 0%, #682D4C 100%);
-      color: #FFE066;
+
+    /* Floating cute decorative stickers */
+    .sticker-float {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.72;
+      animation: gentleBob 5.5s ease-in-out infinite;
+      filter: drop-shadow(0 6px 12px rgba(216, 49, 98, 0.14));
+    }
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-10px) rotate(5deg); }
+    }
+
+    /* Glassmorphic Ticket Cards */
+    .ticket-card {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid rgba(245, 184, 206, 0.92);
+      box-shadow:
+        0 18px 40px -18px rgba(184, 37, 85, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      position: relative;
+    }
+    .ticket-divider {
+      position: relative;
+      border-top: 2px dashed #F5B8CE;
+      margin: 0 -20px;
+      padding: 0 20px;
+    }
+    .ticket-divider::before,
+    .ticket-divider::after {
+      content: '';
+      position: absolute;
+      top: -11px;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #FFF6FA;
       border: 2px solid #F5B8CE;
     }
+    .ticket-divider::before { left: -12px; }
+    .ticket-divider::after { right: -12px; }
+
+    .prize-shimmer {
+      background: linear-gradient(120deg, #FFF0F6 0%, #FFF9E6 48%, #F8EDFF 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .prize-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.65) 50%, transparent 75%);
+      transform: translateX(-120%);
+      animation: shimmerSweep 4.2s ease-in-out infinite;
+    }
+    @keyframes shimmerSweep {
+      0%, 55% { transform: translateX(-120%); }
+      100% { transform: translateX(130%); }
+    }
+
+    .sweet-btn {
+      background: linear-gradient(135deg, #D83162 0%, #F06292 55%, #FF85A1 100%);
+      color: #fff;
+      box-shadow: 0 10px 24px -8px rgba(216, 49, 98, 0.5), inset 0 1px 0 rgba(255,255,255,0.35);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+    }
+    .sweet-btn:hover { transform: translateY(-2px) scale(1.01); box-shadow: 0 14px 28px -8px rgba(216, 49, 98, 0.58); }
+    .sweet-btn:active { transform: translateY(0) scale(0.99); }
+    .sweet-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    .timer-cube {
+      background: linear-gradient(180deg, #54233D 0%, #3E182C 100%);
+      color: #FFE066;
+      border: 2px solid #F5B8CE;
+      box-shadow: 0 8px 18px -8px rgba(74, 32, 54, 0.45), inset 0 1px 0 rgba(255,255,255,0.16);
+    }
+
     @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.95) translateY(8px); }
+      0% { opacity: 0; transform: scale(0.94) translateY(12px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
-    .pop-in { animation: popIn 0.35s ease-out both; }
+    .pop-in { animation: popIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    @keyframes confettiFall {
+      0% { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate3d(var(--dx), 105vh, 0) rotate(var(--rot)); opacity: 0; }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      z-index: 90;
+      pointer-events: none;
+      animation: confettiFall 2.4s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+    }
   </style>
 </head>
-<body class="grid-bg pb-16">
+<body class="pb-16">
 
-  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-[#F7C6D9]">
-    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+  <!-- DREAMY PASTEL BACKGROUND -->
+  <div class="dreamy-bg">
+    <div class="aura-blob blob-1"></div>
+    <div class="aura-blob blob-2"></div>
+    <div class="aura-blob blob-3"></div>
+  </div>
+  <div class="dreamy-grid"></div>
+
+  <!-- FLOATING CUTE PASTEL STICKERS -->
+  <svg class="sticker-float top-24 left-3 sm:left-8 w-9 h-9 hidden sm:block" style="animation-delay:-1s" viewBox="0 0 64 64" fill="none">
+    <path d="M32 6L37.5 22.5L54 28L37.5 33.5L32 50L26.5 33.5L10 28L26.5 22.5L32 6Z" fill="#FFE066" stroke="#F5B8CE" stroke-width="2.5"/>
+  </svg>
+  <svg class="sticker-float top-40 right-4 sm:right-10 w-10 h-10 hidden sm:block" style="animation-delay:-3s" viewBox="0 0 64 64" fill="none">
+    <circle cx="32" cy="20" r="10" fill="#FFC2D9"/>
+    <circle cx="44" cy="30" r="10" fill="#FFC2D9"/>
+    <circle cx="39" cy="44" r="10" fill="#FFC2D9"/>
+    <circle cx="25" cy="44" r="10" fill="#FFC2D9"/>
+    <circle cx="20" cy="30" r="10" fill="#FFC2D9"/>
+    <circle cx="32" cy="33" r="8" fill="#FFF3B0"/>
+  </svg>
+  <svg class="sticker-float bottom-20 left-6 w-8 h-8 hidden md:block" style="animation-delay:-2s" viewBox="0 0 64 64" fill="none">
+    <circle cx="32" cy="20" r="9" fill="#E9D8FD"/>
+    <circle cx="43" cy="31" r="9" fill="#E9D8FD"/>
+    <circle cx="32" cy="42" r="9" fill="#E9D8FD"/>
+    <circle cx="21" cy="31" r="9" fill="#E9D8FD"/>
+    <circle cx="32" cy="31" r="6" fill="#FFE066"/>
+  </svg>
+
+  <!-- TOP NAV -->
+  <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-lg border-b border-[#F7C6D9]/90">
+    <div class="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
-        <img src="icon.png" onerror="this.style.display='none'" alt="Archie'pelago" class="w-9 h-9 rounded-2xl border-2 border-[#D83162] object-cover bg-[#FFF0F6]" />
+        <img src="giveaway-icon.png" onerror="this.onerror=null;this.src='icon.png';" alt="Archie'pelago Giveaway" class="w-10 h-10 rounded-2xl border-2 border-[#F5B8CE] object-cover bg-[#FFF0F6] shadow-sm" />
         <div>
           <div class="text-sm font-black tracking-tight text-[#4A2036] leading-tight">ARCHIE'PELAGO</div>
-          <div class="text-[10.5px] font-extrabold text-[#D83162]">🎁 Official Giveaway Hub</div>
+          <div class="text-[10.5px] font-extrabold text-[#D83162]">✨ Giveaway Ticket Hub</div>
         </div>
       </div>
       <div class="flex items-center gap-1.5">
         <a id="navStoreLink" href="/customer" class="px-3 py-1.5 rounded-full bg-[#FFF0F6] hover:bg-[#FFE0EC] border border-[#F5B8CE] text-[#9B2358] text-[11px] font-black transition">🛍️ Store</a>
-        <a href="/garansi" class="px-3 py-1.5 rounded-full bg-white hover:bg-[#FFF0F6] border border-[#F5B8CE] text-[#7A4961] text-[11px] font-extrabold transition">🎫 Garansi</a>
+        <a href="/garansi" class="px-3 py-1.5 rounded-full bg-white/90 hover:bg-[#FFF0F6] border border-[#F5B8CE] text-[#7A4961] text-[11px] font-extrabold transition">🎫 Garansi</a>
       </div>
     </div>
   </header>
 
-  <main class="max-w-2xl mx-auto px-4 pt-6 space-y-5">
+  <main class="relative z-10 max-w-2xl mx-auto px-4 pt-6 space-y-5">
 
-    <div id="loadingBox" class="sweet-card rounded-[28px] p-8 text-center space-y-2">
-      <div class="text-3xl animate-bounce">🎁</div>
-      <div class="text-sm font-black text-[#4A2036]">Memuat info giveaway terbaru...</div>
+    <!-- LOADING -->
+    <div id="loadingBox" class="ticket-card rounded-[30px] p-9 text-center space-y-2.5">
+      <img src="giveaway-icon.png" onerror="this.style.display='none'" alt="" class="w-16 h-16 mx-auto rounded-2xl animate-bounce shadow-md border-2 border-[#F5B8CE]" />
+      <div class="text-sm font-black text-[#4A2036]">Menyiapkan tiket giveaway terbaru...</div>
       <div class="text-xs font-semibold text-[#7A4961]">Tunggu sebentar yaa~</div>
     </div>
 
-    <div id="emptyBox" class="hidden sweet-card rounded-[28px] p-8 text-center space-y-3 pop-in">
+    <!-- EMPTY -->
+    <div id="emptyBox" class="hidden ticket-card rounded-[30px] p-9 text-center space-y-3 pop-in">
       <div class="text-4xl">🌸</div>
       <h1 class="text-lg font-black text-[#4A2036]">Belum Ada Giveaway Aktif</h1>
       <p class="text-xs font-semibold text-[#7A4961] max-w-md mx-auto leading-relaxed">
@@ -94,83 +235,109 @@
       </div>
     </div>
 
+    <!-- ACTIVE CAMPAIGN -->
     <div id="campaignWrap" class="hidden space-y-5 pop-in">
 
-      <section class="sweet-card rounded-[30px] p-5 sm:p-6 relative overflow-hidden space-y-4">
+      <!-- HERO TICKET CARD -->
+      <section class="ticket-card rounded-[32px] p-5 sm:p-6 overflow-hidden space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span id="statusBadge" class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-black">🟢 Pendaftaran Dibuka</span>
           <span id="participantCountBadge" class="px-3 py-1 rounded-full bg-[#FFF0F6] border border-[#F5B8CE] text-[#9B2358] text-[11px] font-black">👥 0 Peserta</span>
         </div>
 
-        <div class="space-y-1.5">
-          <h1 id="campTitle" class="text-xl sm:text-2xl font-black text-[#4A2036] leading-snug">Giveaway Archie'pelago</h1>
-          <p id="campSubtitle" class="text-xs sm:text-sm font-semibold text-[#7A4961] leading-relaxed"></p>
+        <div class="flex items-start gap-3.5">
+          <img src="giveaway-icon.png" onerror="this.style.display='none'" alt="Giveaway" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border-2 border-[#F5B8CE] shadow-md shrink-0 bg-[#FFF0F6] object-cover" />
+          <div class="space-y-1 min-w-0">
+            <h1 id="campTitle" class="text-xl sm:text-2xl font-black text-[#4A2036] leading-snug">Giveaway Archie'pelago</h1>
+            <p id="campSubtitle" class="text-xs sm:text-sm font-semibold text-[#7A4961] leading-relaxed"></p>
+          </div>
         </div>
 
-        <div class="rounded-2xl bg-gradient-to-r from-[#FFF0F6] via-[#FFF9EE] to-[#FFF0F6] border-2 border-[#F5B8CE] p-3.5 flex flex-wrap items-center justify-between gap-2">
-          <div>
+        <!-- SHIMMER PRIZE BOX -->
+        <div class="prize-shimmer rounded-2xl border-2 border-[#F5B8CE] p-4 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="relative z-10">
             <div class="text-[10px] font-black uppercase tracking-wider text-[#9B2358]">🏆 Hadiah Giveaway</div>
             <div id="campPrizeLabel" class="text-sm sm:text-base font-black text-[#4A2036] mt-0.5">-</div>
           </div>
-          <span id="campWinnerCountBadge" class="px-3 py-1 rounded-xl bg-[#4A2036] text-[#FFE066] text-[11px] font-black">🎯 1 Pemenang</span>
+          <span id="campWinnerCountBadge" class="relative z-10 px-3 py-1.5 rounded-xl bg-[#4A2036] text-[#FFE066] text-[11px] font-black shadow-xs">🎯 1 Pemenang</span>
         </div>
 
-        <div id="timerWrap" class="space-y-1.5">
+        <!-- TICKET STUB DIVIDER -->
+        <div class="ticket-divider pt-4 space-y-2">
           <div id="timerCaption" class="text-[10.5px] font-black uppercase tracking-wider text-[#7A4961] text-center">⏳ Batas Waktu Pendaftaran</div>
           <div class="grid grid-cols-4 gap-2 max-w-sm mx-auto">
-            <div class="timer-box rounded-2xl py-2.5 text-center">
+            <div class="timer-cube rounded-2xl py-2.5 text-center">
               <div id="tDays" class="text-xl font-black tabular-nums leading-none">00</div>
               <div class="text-[9.5px] font-bold text-[#F5B8CE] mt-1">HARI</div>
             </div>
-            <div class="timer-box rounded-2xl py-2.5 text-center">
+            <div class="timer-cube rounded-2xl py-2.5 text-center">
               <div id="tHours" class="text-xl font-black tabular-nums leading-none">00</div>
               <div class="text-[9.5px] font-bold text-[#F5B8CE] mt-1">JAM</div>
             </div>
-            <div class="timer-box rounded-2xl py-2.5 text-center">
+            <div class="timer-cube rounded-2xl py-2.5 text-center">
               <div id="tMins" class="text-xl font-black tabular-nums leading-none">00</div>
               <div class="text-[9.5px] font-bold text-[#F5B8CE] mt-1">MENIT</div>
             </div>
-            <div class="timer-box rounded-2xl py-2.5 text-center">
+            <div class="timer-cube rounded-2xl py-2.5 text-center">
               <div id="tSecs" class="text-xl font-black tabular-nums leading-none">00</div>
               <div class="text-[9.5px] font-bold text-[#F5B8CE] mt-1">DETIK</div>
             </div>
           </div>
           <div id="endsAtLabel" class="text-[10.5px] font-bold text-[#9A637B] text-center"></div>
         </div>
+
+        <!-- MINI HOW-IT-WORKS PILLS -->
+        <div class="grid grid-cols-3 gap-2 pt-1 text-center">
+          <div class="rounded-2xl bg-[#FFF5F8] border border-[#F5C2D7] px-2 py-2">
+            <div class="text-sm">✍️</div>
+            <div class="text-[10px] font-black text-[#4A2036] mt-0.5">1. Isi @X &amp; SS</div>
+          </div>
+          <div class="rounded-2xl bg-[#FFF9EE] border border-[#F5D6A8] px-2 py-2">
+            <div class="text-sm">🔐</div>
+            <div class="text-[10px] font-black text-[#4A2036] mt-0.5">2. Simpan PIN</div>
+          </div>
+          <div class="rounded-2xl bg-[#F8F0FF] border border-[#DFC8FF] px-2 py-2">
+            <div class="text-sm">🎁</div>
+            <div class="text-[10px] font-black text-[#4A2036] mt-0.5">3. Klaim ARCHIEE-</div>
+          </div>
+        </div>
       </section>
 
-      <section id="winnersSection" class="hidden sweet-card rounded-[28px] p-5 sm:p-6 border-[#D83162] bg-gradient-to-b from-[#FFF0F6] to-white space-y-4 pop-in">
+      <!-- WINNERS SECTION -->
+      <section id="winnersSection" class="hidden ticket-card rounded-[30px] p-5 sm:p-6 border-[#D83162] bg-gradient-to-b from-[#FFF0F6]/95 to-white/95 space-y-4 pop-in">
         <div class="text-center space-y-1">
           <div class="text-3xl">🎉🏆🎉</div>
           <h2 class="text-lg sm:text-xl font-black text-[#4A2036]">Selamat untuk Pemenang Giveaway!</h2>
-          <p class="text-xs font-semibold text-[#7A4961]">Kalau username X kamu ada di bawah ini, langsung klik tombol klaim buat buka kode unik <b class="text-[#D83162]">ARCHIEE-</b> kamu yaa!</p>
+          <p class="text-xs font-semibold text-[#7A4961]">Kalau username X kamu ada di bawah ini, masukin PIN tiket kamu buat buka kode <b class="text-[#D83162]">ARCHIEE-</b> yaa!</p>
         </div>
 
         <div id="winnersList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
 
-        <div class="rounded-2xl bg-white border-2 border-[#F5B8CE] p-4 space-y-3">
-          <div class="text-xs font-black text-[#4A2036]">🔐 Buka Kode Hadiah Pemenang (Verifikasi PIN Tiket)</div>
+        <div class="rounded-2xl bg-white/95 border-2 border-[#F5B8CE] p-4 space-y-3">
+          <div class="text-xs font-black text-[#4A2036]">🔐 Buka Kode Hadiah Pemenang</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <input id="claimUsernameInput" type="text" placeholder="@username_x_kamu" class="w-full px-3.5 py-2.5 rounded-xl border border-[#F5B8CE] bg-[#FFF9FB] text-xs font-extrabold text-[#4A2036] focus:outline-none focus:border-[#D83162]" />
-            <input id="claimPinInput" type="text" maxlength="6" placeholder="PIN Tiket 4 digit (misal: 4829)" class="w-full px-3.5 py-2.5 rounded-xl border border-[#F5B8CE] bg-[#FFF9FB] text-xs font-mono font-extrabold text-[#4A2036] focus:outline-none focus:border-[#D83162]" />
+            <input id="claimPinInput" type="text" maxlength="6" placeholder="PIN Tiket 4 digit" class="w-full px-3.5 py-2.5 rounded-xl border border-[#F5B8CE] bg-[#FFF9FB] text-xs font-mono font-extrabold text-[#4A2036] focus:outline-none focus:border-[#D83162]" />
           </div>
           <button id="btnRevealPrizeCode" type="button" class="w-full py-2.5 rounded-2xl sweet-btn text-xs font-black cursor-pointer">✨ Cek &amp; Buka Kode Hadiahku</button>
           <div id="claimResultBox" class="hidden rounded-2xl p-3.5 text-xs space-y-2"></div>
         </div>
       </section>
 
-      <section id="rulesSection" class="sweet-card rounded-[28px] p-5 space-y-3">
+      <!-- RULES CARD -->
+      <section id="rulesSection" class="ticket-card rounded-[28px] p-5 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <h2 class="text-sm sm:text-base font-black text-[#4A2036]">📋 Syarat Ikut Giveaway</h2>
-          <span class="text-[10.5px] font-extrabold text-[#D83162]">Wajib upload SS bukti</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-[#FFE4EE] text-[#9B2358] text-[10px] font-black">Wajib SS Bukti</span>
         </div>
         <ol id="rulesList" class="space-y-2 text-xs font-bold text-[#5C3147] list-decimal list-inside"></ol>
       </section>
 
-      <section id="formSection" class="sweet-card rounded-[28px] p-5 sm:p-6 space-y-4">
+      <!-- ENTRY FORM -->
+      <section id="formSection" class="ticket-card rounded-[30px] p-5 sm:p-6 space-y-4">
         <div>
           <h2 class="text-sm sm:text-base font-black text-[#4A2036]">✍️ Daftar Giveaway Sekarang</h2>
-          <p class="text-[11.5px] font-semibold text-[#7A4961] mt-0.5">Cukup masukin username X (Twitter) kamu &amp; upload screenshot bukti syarat.</p>
+          <p class="text-[11.5px] font-semibold text-[#7A4961] mt-0.5">Masukin username X (Twitter) kamu dan upload screenshot bukti syarat.</p>
         </div>
 
         <form id="gwEntryForm" class="space-y-4">
@@ -178,17 +345,17 @@
             <label for="inpTwitter" class="block text-xs font-black text-[#4A2036]">Username X / Twitter</label>
             <div class="relative">
               <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-black text-[#D83162]">@</span>
-              <input id="inpTwitter" type="text" required autocomplete="off" placeholder="username_kamu (tanpa spasi)" class="w-full pl-8 pr-4 py-3 rounded-2xl border-2 border-[#F5B8CE] bg-[#FFF9FB] text-sm font-extrabold text-[#4A2036] focus:outline-none focus:border-[#D83162]" />
+              <input id="inpTwitter" type="text" required autocomplete="off" placeholder="username_kamu (tanpa spasi)" class="w-full pl-8 pr-4 py-3 rounded-2xl border-2 border-[#F5B8CE] bg-white/95 text-sm font-extrabold text-[#4A2036] focus:outline-none focus:border-[#D83162] transition" />
             </div>
             <p class="text-[10.5px] font-semibold text-[#9A637B]">1 username X cuma bisa daftar 1x per event biar adil yaa~</p>
           </div>
 
           <div class="space-y-1.5">
             <label class="block text-xs font-black text-[#4A2036]">Upload SS Bukti Syarat (1–3 Gambar)</label>
-            <label for="inpProofFiles" class="flex flex-col items-center justify-center gap-1.5 p-5 rounded-2xl border-2 border-dashed border-[#F5B8CE] bg-[#FFF9FB] hover:bg-[#FFF0F6] transition cursor-pointer text-center">
+            <label for="inpProofFiles" class="flex flex-col items-center justify-center gap-1.5 p-5 rounded-2xl border-2 border-dashed border-[#F5B8CE] bg-gradient-to-b from-[#FFF9FB] to-[#FFF0F6]/70 hover:from-[#FFF0F6] hover:to-[#FFE4EE]/70 transition cursor-pointer text-center">
               <span class="text-2xl">📸</span>
               <span class="text-xs font-black text-[#4A2036]">Klik untuk pilih screenshot bukti</span>
-              <span class="text-[10.5px] font-semibold text-[#9A637B]">Bisa pilih sampai 3 gambar sekaligus (otomatis dikompres ringan)</span>
+              <span class="text-[10.5px] font-semibold text-[#9A637B]">Bisa pilih sampai 3 gambar sekaligus</span>
             </label>
             <input id="inpProofFiles" type="file" accept="image/*" multiple class="hidden" />
             <div id="proofPreviewGrid" class="hidden grid-cols-3 gap-2 pt-2"></div>
@@ -202,18 +369,20 @@
         </form>
       </section>
 
-      <section id="waitingSpinBox" class="hidden sweet-card rounded-[28px] p-6 text-center space-y-2 pop-in">
-        <div class="text-3xl">🎡</div>
+      <!-- WAITING SPIN -->
+      <section id="waitingSpinBox" class="hidden ticket-card rounded-[28px] p-6 text-center space-y-2 pop-in">
+        <div class="text-3xl animate-bounce">🎡</div>
         <h2 class="text-base font-black text-[#4A2036]">Pendaftaran Udah Ditutup!</h2>
         <p class="text-xs font-semibold text-[#7A4961] max-w-md mx-auto leading-relaxed">
           Mimin Archie lagi cek bukti SS peserta dan siapin Spin The Wheel. Cek lagi halaman ini sebentar lagi buat lihat pengumuman pemenangnya yaa~
         </p>
       </section>
 
-      <section id="myTicketCard" class="hidden sweet-card rounded-[28px] p-5 border-emerald-300 bg-gradient-to-br from-emerald-50/70 via-white to-[#FFF0F6] space-y-3 pop-in">
+      <!-- MY TICKET RECEIPT -->
+      <section id="myTicketCard" class="hidden ticket-card rounded-[30px] p-5 border-[#D83162]/45 bg-gradient-to-br from-[#FFF0F6]/90 via-white/95 to-[#FFF9EE]/90 space-y-3 pop-in">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-black text-emerald-700">🎟️ Tiket Giveaway Kamu Tersimpan!</span>
-          <span id="myTicketStatusBadge" class="px-2.5 py-0.5 rounded-full bg-white border border-emerald-200 text-emerald-700 text-[10px] font-black">Terdaftar</span>
+          <span class="text-xs font-black text-[#B82555]">🎟️ Tiket Giveaway Kamu Tersimpan!</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-[#FFE4EE] border border-[#F5B8CE] text-[#9B2358] text-[10px] font-black">✅ Terdaftar</span>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div class="rounded-2xl bg-white border border-[#F5B8CE] p-3">
@@ -248,6 +417,24 @@
 
     const $ = (id) => document.getElementById(id);
 
+    function fireConfetti() {
+      const colors = ['#D83162', '#FF85A1', '#FFE066', '#C8A2FF', '#FFB3C6', '#7AD8B5'];
+      for (let i = 0; i < 28; i++) {
+        const p = document.createElement('div');
+        p.className = 'confetti-piece';
+        p.style.left = (10 + Math.random() * 80) + 'vw';
+        p.style.width = (7 + Math.random() * 6) + 'px';
+        p.style.height = (7 + Math.random() * 6) + 'px';
+        p.style.borderRadius = Math.random() > 0.4 ? '999px' : '3px';
+        p.style.background = colors[i % colors.length];
+        p.style.setProperty('--dx', ((Math.random() - 0.5) * 180) + 'px');
+        p.style.setProperty('--rot', ((Math.random() - 0.5) * 720) + 'deg');
+        p.style.animationDelay = (Math.random() * 0.25) + 's';
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 2800);
+      }
+    }
+
     function normalizeTwitter(raw) {
       let s = String(raw || '').trim().toLowerCase();
       s = s.replace(/^.*(?:twitter|x)\.com\//i, '');
@@ -270,13 +457,13 @@
       return String(Math.floor(1000 + Math.random() * 9000));
     }
 
-    function compressImageFile(file, maxDim = 820, quality = 0.72) {
+    function prepareImageFile(file, maxDim = 720, quality = 0.68) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onerror = () => reject(new Error('Gagal membaca file gambar'));
         reader.onload = (ev) => {
           const img = new Image();
-          img.onerror = () => reject(new Error('Format gambar tidak valid'));
+          img.onerror = () => reject(new Error('Format gambar tidak didukung browser'));
           img.onload = () => {
             let w = img.width;
             let h = img.height;
@@ -330,9 +517,9 @@
       grid.classList.remove('hidden');
       grid.classList.add('grid');
       grid.innerHTML = compressedProofs.map((src, idx) => `
-        <div class="relative rounded-xl overflow-hidden border border-[#F5B8CE] bg-white aspect-square">
+        <div class="relative rounded-2xl overflow-hidden border-2 border-[#F5B8CE] bg-white aspect-square shadow-xs">
           <img src="${src}" alt="Bukti ${idx + 1}" class="w-full h-full object-cover" />
-          <button type="button" data-rm-proof="${idx}" class="absolute top-1 right-1 w-6 h-6 rounded-full bg-[#4A2036]/85 text-white text-[10px] font-black cursor-pointer">✕</button>
+          <button type="button" data-rm-proof="${idx}" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-[#4A2036]/85 text-white text-[10px] font-black cursor-pointer">✕</button>
         </div>
       `).join('');
       grid.querySelectorAll('[data-rm-proof]').forEach((btn) => {
@@ -470,12 +657,17 @@
     }
 
     $('inpProofFiles').addEventListener('change', async (e) => {
+      const errBox = $('formErrorMsg');
+      errBox.classList.add('hidden');
       const files = Array.from(e.target.files || []).slice(0, 3 - compressedProofs.length);
       for (const f of files) {
         try {
-          const dataUrl = await compressImageFile(f);
+          const dataUrl = await prepareImageFile(f);
           compressedProofs.push(dataUrl);
-        } catch (_) {}
+        } catch (err) {
+          errBox.textContent = err.message || 'Gagal memuat salah satu gambar. Coba screenshot format JPG/PNG yaa.';
+          errBox.classList.remove('hidden');
+        }
       }
       e.target.value = '';
       renderProofPreviews();
@@ -505,13 +697,17 @@
 
       try {
         const pin = generate4DigitPin();
-        const { error } = await sb.from('giveaway_entries').insert({
-          campaign_id: activeCampaign.id,
-          twitter_username: handle,
-          proof_images: compressedProofs,
-          claim_pin: pin,
-          status: 'PENDING'
-        });
+        const { data: inserted, error } = await sb
+          .from('giveaway_entries')
+          .insert({
+            campaign_id: activeCampaign.id,
+            twitter_username: handle,
+            proof_images: compressedProofs,
+            claim_pin: pin,
+            status: 'PENDING'
+          })
+          .select('id, twitter_username, claim_pin')
+          .single();
 
         if (error) {
           if (String(error.code) === '23505' || /duplicate/i.test(error.message || '')) {
@@ -519,10 +715,13 @@
           }
           throw error;
         }
+        if (!inserted || !inserted.id) {
+          throw new Error('Data gagal tersimpan ke server. Coba lagi sebentar yaa.');
+        }
 
         localStorage.setItem(getTicketStorageKey(activeCampaign.id), JSON.stringify({
-          twitter_username: handle,
-          claim_pin: pin,
+          twitter_username: inserted.twitter_username,
+          claim_pin: inserted.claim_pin,
           created_at: new Date().toISOString()
         }));
 
@@ -530,6 +729,7 @@
         compressedProofs = [];
         renderProofPreviews();
         renderSavedTicket(activeCampaign.id);
+        fireConfetti();
         $('myTicketCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
 
         const { count } = await sb
@@ -593,6 +793,7 @@
         return;
       }
 
+      fireConfetti();
       const storeBase = (activeCampaign.customer_web_url && activeCampaign.customer_web_url.trim()) ? activeCampaign.customer_web_url.trim() : '/customer';
       const sep = storeBase.includes('?') ? '&' : '?';
       const redeemUrl = `${storeBase}${sep}gw=${encodeURIComponent(data.reward_code)}`;
