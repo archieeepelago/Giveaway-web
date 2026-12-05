@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Archie'pelago — Giveaway Hub</title>
+  <title>Archie'pelago — Giveaway.exe</title>
   <link rel="icon" type="image/png" href="giveaway-icon.png" />
   <link rel="apple-touch-icon" href="giveaway-icon.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -11,148 +11,109 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --berry: #4A2036;
-      --berry-soft: #7A4961;
+      --ink: #4A2036;
+      --pink: #FFE4EE;
+      --pink-deep: #FF85B3;
+      --lilac: #E9D8FD;
+      --mint: #D8F8E8;
+      --butter: #FFF3B0;
+      --cream: #FFFDF7;
       --accent: #D83162;
-      --pink-soft: #FFE4EE;
-      --cream: #FFF9EE;
-      --border: #F5B8CE;
-      --gold: #FFE066;
     }
     * { box-sizing: border-box; }
     body {
-      font-family: 'Plus Jakarta Sans', 'Nunito', system-ui, -apple-system, sans-serif;
-      background: #FFF6FA;
-      color: var(--berry);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
       min-height: 100vh;
       overflow-x: hidden;
-      position: relative;
-    }
-
-    /* Dreamy multi-layered pastel aura background */
-    .dreamy-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 12% 14%, rgba(255, 209, 227, 0.72) 0%, transparent 44%),
-        radial-gradient(circle at 88% 18%, rgba(255, 236, 179, 0.58) 0%, transparent 42%),
-        radial-gradient(circle at 78% 82%, rgba(233, 216, 253, 0.55) 0%, transparent 45%),
-        radial-gradient(circle at 18% 85%, rgba(255, 224, 204, 0.55) 0%, transparent 42%),
-        linear-gradient(160deg, #FFF5F9 0%, #FFFBF2 50%, #FFF3F8 100%);
-    }
-    .dreamy-grid {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
+      /* Soft Y2K Pastel Checkered Background */
+      background-color: #FFF5F8;
       background-image:
-        radial-gradient(rgba(216, 49, 98, 0.11) 1.25px, transparent 1.25px);
-      background-size: 24px 24px;
-      mask-image: radial-gradient(circle at center, black 55%, transparent 100%);
+        linear-gradient(45deg, #FFE9F2 25%, transparent 25%),
+        linear-gradient(-45deg, #FFE9F2 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #FFE9F2 75%),
+        linear-gradient(-45deg, transparent 75%, #FFE9F2 75%);
+      background-size: 36px 36px;
+      background-position: 0 0, 0 18px, 18px -18px, -18px 0;
     }
-    .aura-blob {
-      position: absolute;
-      border-radius: 9999px;
-      filter: blur(48px);
-      opacity: 0.55;
-      animation: floatBlob 12s ease-in-out infinite alternate;
-    }
-    .blob-1 { width: 290px; height: 290px; background: #FFB8D2; top: -60px; left: -60px; }
-    .blob-2 { width: 260px; height: 260px; background: #FFE699; top: 18%; right: -70px; animation-delay: -4s; }
-    .blob-3 { width: 300px; height: 300px; background: #DFC8FF; bottom: -80px; left: 20%; animation-delay: -7s; }
-    @keyframes floatBlob {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(24px, -28px, 0) scale(1.08); }
-    }
+    .mono-y2k { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
-    /* Floating cute decorative stickers */
-    .sticker-float {
+    /* Floating Y2K Pixel Stars */
+    .px-star {
       position: fixed;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.72;
-      animation: gentleBob 5.5s ease-in-out infinite;
-      filter: drop-shadow(0 6px 12px rgba(216, 49, 98, 0.14));
+      opacity: 0.78;
+      animation: floatStar 5s ease-in-out infinite;
     }
-    @keyframes gentleBob {
-      0%, 100% { transform: translateY(0px) rotate(-4deg); }
-      50% { transform: translateY(-10px) rotate(5deg); }
+    @keyframes floatStar {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-9px) scale(1.06); }
     }
 
-    /* Glassmorphic Ticket Cards */
-    .ticket-card {
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 2px solid rgba(245, 184, 206, 0.92);
-      box-shadow:
-        0 18px 40px -18px rgba(184, 37, 85, 0.22),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      position: relative;
-    }
-    .ticket-divider {
-      position: relative;
-      border-top: 2px dashed #F5B8CE;
-      margin: 0 -20px;
-      padding: 0 20px;
-    }
-    .ticket-divider::before,
-    .ticket-divider::after {
-      content: '';
-      position: absolute;
-      top: -11px;
-      width: 20px;
-      height: 20px;
-      border-radius: 9999px;
-      background: #FFF6FA;
-      border: 2px solid #F5B8CE;
-    }
-    .ticket-divider::before { left: -12px; }
-    .ticket-divider::after { right: -12px; }
-
-    .prize-shimmer {
-      background: linear-gradient(120deg, #FFF0F6 0%, #FFF9E6 48%, #F8EDFF 100%);
-      position: relative;
+    /* Retro Pastel OS Window */
+    .y2k-win {
+      background: #FFFFFF;
+      border: 2.5px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 5px 5px 0px var(--ink);
       overflow: hidden;
     }
-    .prize-shimmer::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.65) 50%, transparent 75%);
-      transform: translateX(-120%);
-      animation: shimmerSweep 4.2s ease-in-out infinite;
+    .y2k-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px;
+      border-bottom: 2.5px solid var(--ink);
     }
-    @keyframes shimmerSweep {
-      0%, 55% { transform: translateX(-120%); }
-      100% { transform: translateX(130%); }
+    .y2k-ctrl {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid var(--ink);
+      background: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--ink);
+      box-shadow: 1.5px 1.5px 0px var(--ink);
     }
 
-    .sweet-btn {
-      background: linear-gradient(135deg, #D83162 0%, #F06292 55%, #FF85A1 100%);
-      color: #fff;
-      box-shadow: 0 10px 24px -8px rgba(216, 49, 98, 0.5), inset 0 1px 0 rgba(255,255,255,0.35);
-      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+    /* Tactile Y2K Button */
+    .y2k-btn {
+      background: linear-gradient(180deg, #FF7AA8 0%, #D83162 100%);
+      color: #FFFFFF;
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 3.5px 3.5px 0px var(--ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
-    .sweet-btn:hover { transform: translateY(-2px) scale(1.01); box-shadow: 0 14px 28px -8px rgba(216, 49, 98, 0.58); }
-    .sweet-btn:active { transform: translateY(0) scale(0.99); }
-    .sweet-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .y2k-btn:hover { transform: translate(-1px, -1px); box-shadow: 4.5px 4.5px 0px var(--ink); }
+    .y2k-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0px var(--ink); }
+    .y2k-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 
-    .timer-cube {
-      background: linear-gradient(180deg, #54233D 0%, #3E182C 100%);
+    .y2k-pill {
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+
+    .timer-cell {
+      background: #4A2036;
       color: #FFE066;
-      border: 2px solid #F5B8CE;
-      box-shadow: 0 8px 18px -8px rgba(74, 32, 54, 0.45), inset 0 1px 0 rgba(255,255,255,0.16);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 3px 3px 0px #FF85B3;
     }
 
     @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.94) translateY(12px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
+      0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .pop-in { animation: popIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .pop-in { animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
     @keyframes confettiFall {
       0% { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 1; }
@@ -169,237 +130,239 @@
 </head>
 <body class="pb-16">
 
-  <!-- DREAMY PASTEL BACKGROUND -->
-  <div class="dreamy-bg">
-    <div class="aura-blob blob-1"></div>
-    <div class="aura-blob blob-2"></div>
-    <div class="aura-blob blob-3"></div>
-  </div>
-  <div class="dreamy-grid"></div>
-
-  <!-- FLOATING CUTE PASTEL STICKERS -->
-  <svg class="sticker-float top-24 left-3 sm:left-8 w-9 h-9 hidden sm:block" style="animation-delay:-1s" viewBox="0 0 64 64" fill="none">
-    <path d="M32 6L37.5 22.5L54 28L37.5 33.5L32 50L26.5 33.5L10 28L26.5 22.5L32 6Z" fill="#FFE066" stroke="#F5B8CE" stroke-width="2.5"/>
+  <!-- FLOATING PIXEL STARS -->
+  <svg class="px-star top-20 left-4 w-7 h-7 hidden sm:block" style="animation-delay:-0.8s" viewBox="0 0 16 16" shape-rendering="crispEdges">
+    <rect x="7" y="1" width="2" height="14" fill="#FFE066"/><rect x="1" y="7" width="14" height="2" fill="#FFE066"/>
+    <rect x="6" y="6" width="4" height="4" fill="#FF85B3"/>
   </svg>
-  <svg class="sticker-float top-40 right-4 sm:right-10 w-10 h-10 hidden sm:block" style="animation-delay:-3s" viewBox="0 0 64 64" fill="none">
-    <circle cx="32" cy="20" r="10" fill="#FFC2D9"/>
-    <circle cx="44" cy="30" r="10" fill="#FFC2D9"/>
-    <circle cx="39" cy="44" r="10" fill="#FFC2D9"/>
-    <circle cx="25" cy="44" r="10" fill="#FFC2D9"/>
-    <circle cx="20" cy="30" r="10" fill="#FFC2D9"/>
-    <circle cx="32" cy="33" r="8" fill="#FFF3B0"/>
+  <svg class="px-star top-44 right-6 w-8 h-8 hidden sm:block" style="animation-delay:-2.5s" viewBox="0 0 16 16" shape-rendering="crispEdges">
+    <rect x="7" y="2" width="2" height="12" fill="#C8A2FF"/><rect x="2" y="7" width="12" height="2" fill="#C8A2FF"/>
+    <rect x="6" y="6" width="4" height="4" fill="#FFFFFF"/>
   </svg>
-  <svg class="sticker-float bottom-20 left-6 w-8 h-8 hidden md:block" style="animation-delay:-2s" viewBox="0 0 64 64" fill="none">
-    <circle cx="32" cy="20" r="9" fill="#E9D8FD"/>
-    <circle cx="43" cy="31" r="9" fill="#E9D8FD"/>
-    <circle cx="32" cy="42" r="9" fill="#E9D8FD"/>
-    <circle cx="21" cy="31" r="9" fill="#E9D8FD"/>
-    <circle cx="32" cy="31" r="6" fill="#FFE066"/>
+  <svg class="px-star bottom-20 left-8 w-7 h-7 hidden md:block" style="animation-delay:-1.7s" viewBox="0 0 16 16" shape-rendering="crispEdges">
+    <rect x="7" y="2" width="2" height="12" fill="#7AD8B5"/><rect x="2" y="7" width="12" height="2" fill="#7AD8B5"/>
+    <rect x="6" y="6" width="4" height="4" fill="#FFF3B0"/>
   </svg>
 
-  <!-- TOP NAV -->
-  <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-lg border-b border-[#F7C6D9]/90">
+  <!-- RETRO TASKBAR HEADER -->
+  <header class="sticky top-0 z-30 bg-[#FFFDF7]/95 backdrop-blur-md border-b-[2.5px] border-[#4A2036]">
     <div class="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
-        <img src="giveaway-icon.png" onerror="this.onerror=null;this.src='icon.png';" alt="Archie'pelago Giveaway" class="w-10 h-10 rounded-2xl border-2 border-[#F5B8CE] object-cover bg-[#FFF0F6] shadow-sm" />
-        <div>
-          <div class="text-sm font-black tracking-tight text-[#4A2036] leading-tight">ARCHIE'PELAGO</div>
-          <div class="text-[10.5px] font-extrabold text-[#D83162]">✨ Giveaway Ticket Hub</div>
-        </div>
+      <div class="flex items-center gap-2">
+        <span class="px-2.5 py-1 rounded-lg bg-[#FFE4EE] y2k-pill text-[11px] font-black tracking-tight text-[#4A2036]">✦ ARCHIE'PELAGO OS</span>
       </div>
       <div class="flex items-center gap-1.5">
-        <a id="navStoreLink" href="/customer" class="px-3 py-1.5 rounded-full bg-[#FFF0F6] hover:bg-[#FFE0EC] border border-[#F5B8CE] text-[#9B2358] text-[11px] font-black transition">🛍️ Store</a>
-        <a href="/garansi" class="px-3 py-1.5 rounded-full bg-white/90 hover:bg-[#FFF0F6] border border-[#F5B8CE] text-[#7A4961] text-[11px] font-extrabold transition">🎫 Garansi</a>
+        <a id="navStoreLink" href="/customer" class="px-3 py-1 rounded-lg bg-[#FFF3B0] hover:bg-[#FFE680] y2k-pill text-[#4A2036] text-[11px] font-black transition">🛍️ Store</a>
+        <a href="/garansi" class="px-3 py-1 rounded-lg bg-[#D8F8E8] hover:bg-[#BFF0D8] y2k-pill text-[#4A2036] text-[11px] font-black transition">🎫 Garansi</a>
       </div>
     </div>
   </header>
 
   <main class="relative z-10 max-w-2xl mx-auto px-4 pt-6 space-y-5">
 
-    <!-- LOADING -->
-    <div id="loadingBox" class="ticket-card rounded-[30px] p-9 text-center space-y-2.5">
-      <img src="giveaway-icon.png" onerror="this.style.display='none'" alt="" class="w-16 h-16 mx-auto rounded-2xl animate-bounce shadow-md border-2 border-[#F5B8CE]" />
-      <div class="text-sm font-black text-[#4A2036]">Menyiapkan tiket giveaway terbaru...</div>
-      <div class="text-xs font-semibold text-[#7A4961]">Tunggu sebentar yaa~</div>
-    </div>
-
-    <!-- EMPTY -->
-    <div id="emptyBox" class="hidden ticket-card rounded-[30px] p-9 text-center space-y-3 pop-in">
-      <div class="text-4xl">🌸</div>
-      <h1 class="text-lg font-black text-[#4A2036]">Belum Ada Giveaway Aktif</h1>
-      <p class="text-xs font-semibold text-[#7A4961] max-w-md mx-auto leading-relaxed">
-        Pantau terus akun X resmi Archie'pelago biar nggak ketinggalan giveaway berikutnya yaa!
-      </p>
-      <div class="pt-1">
-        <a href="/customer" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-2xl sweet-btn text-xs font-black">🛍️ Lihat Katalog Store</a>
+    <!-- LOADING WINDOW -->
+    <div id="loadingBox" class="y2k-win pop-in">
+      <div class="y2k-bar bg-[#FFE4EE]">
+        <span class="mono-y2k text-[11px] font-extrabold">loading_giveaway.exe</span>
+        <div class="flex gap-1"><span class="y2k-ctrl">_</span><span class="y2k-ctrl">□</span><span class="y2k-ctrl">×</span></div>
+      </div>
+      <div class="p-8 text-center space-y-2">
+        <div class="text-3xl animate-bounce">🎁</div>
+        <div class="text-sm font-black text-[#4A2036]">Memuat data giveaway...</div>
+        <div class="text-xs font-bold text-[#7A4961]">Tunggu sebentar yaa~</div>
       </div>
     </div>
 
-    <!-- ACTIVE CAMPAIGN -->
+    <!-- EMPTY WINDOW -->
+    <div id="emptyBox" class="hidden y2k-win pop-in">
+      <div class="y2k-bar bg-[#E9D8FD]">
+        <span class="mono-y2k text-[11px] font-extrabold">status_giveaway.txt</span>
+        <div class="flex gap-1"><span class="y2k-ctrl">_</span><span class="y2k-ctrl">□</span><span class="y2k-ctrl">×</span></div>
+      </div>
+      <div class="p-8 text-center space-y-3">
+        <div class="text-4xl">🌸</div>
+        <h1 class="text-lg font-black text-[#4A2036]">Belum Ada Giveaway Aktif</h1>
+        <p class="text-xs font-bold text-[#7A4961] max-w-md mx-auto">Pantau terus akun X resmi Archie'pelago biar nggak ketinggalan giveaway berikutnya yaa!</p>
+        <div class="pt-1">
+          <a href="/customer" class="inline-block px-5 py-2.5 y2k-btn text-xs font-black">🛍️ Lihat Katalog Store</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIVE CAMPAIGN WINDOWS -->
     <div id="campaignWrap" class="hidden space-y-5 pop-in">
 
-      <!-- HERO TICKET CARD -->
-      <section class="ticket-card rounded-[32px] p-5 sm:p-6 overflow-hidden space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span id="statusBadge" class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-black">🟢 Pendaftaran Dibuka</span>
-          <span id="participantCountBadge" class="px-3 py-1 rounded-full bg-[#FFF0F6] border border-[#F5B8CE] text-[#9B2358] text-[11px] font-black">👥 0 Peserta</span>
-        </div>
-
-        <div class="flex items-start gap-3.5">
-          <img src="giveaway-icon.png" onerror="this.style.display='none'" alt="Giveaway" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border-2 border-[#F5B8CE] shadow-md shrink-0 bg-[#FFF0F6] object-cover" />
-          <div class="space-y-1 min-w-0">
-            <h1 id="campTitle" class="text-xl sm:text-2xl font-black text-[#4A2036] leading-snug">Giveaway Archie'pelago</h1>
-            <p id="campSubtitle" class="text-xs sm:text-sm font-semibold text-[#7A4961] leading-relaxed"></p>
+      <!-- WINDOW 1: HERO GIVEAWAY.EXE -->
+      <section class="y2k-win">
+        <div class="y2k-bar bg-[#FFE4EE]">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#D83162] border border-[#4A2036] shrink-0"></span>
+            <span class="mono-y2k text-[11px] font-extrabold truncate">archie_giveaway.exe</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <span class="y2k-ctrl">_</span><span class="y2k-ctrl">□</span><span class="y2k-ctrl">×</span>
           </div>
         </div>
 
-        <!-- SHIMMER PRIZE BOX -->
-        <div class="prize-shimmer rounded-2xl border-2 border-[#F5B8CE] p-4 flex flex-wrap items-center justify-between gap-2.5">
-          <div class="relative z-10">
-            <div class="text-[10px] font-black uppercase tracking-wider text-[#9B2358]">🏆 Hadiah Giveaway</div>
-            <div id="campPrizeLabel" class="text-sm sm:text-base font-black text-[#4A2036] mt-0.5">-</div>
+        <div class="p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="statusBadge" class="px-3 py-1 rounded-lg bg-[#D8F8E8] y2k-pill text-[#166534] text-[11px] font-black">🟢 Pendaftaran Dibuka</span>
+            <span id="participantCountBadge" class="px-3 py-1 rounded-lg bg-[#E9D8FD] y2k-pill text-[#4A2036] text-[11px] font-black">👥 0 Peserta</span>
           </div>
-          <span id="campWinnerCountBadge" class="relative z-10 px-3 py-1.5 rounded-xl bg-[#4A2036] text-[#FFE066] text-[11px] font-black shadow-xs">🎯 1 Pemenang</span>
-        </div>
 
-        <!-- TICKET STUB DIVIDER -->
-        <div class="ticket-divider pt-4 space-y-2">
-          <div id="timerCaption" class="text-[10.5px] font-black uppercase tracking-wider text-[#7A4961] text-center">⏳ Batas Waktu Pendaftaran</div>
-          <div class="grid grid-cols-4 gap-2 max-w-sm mx-auto">
-            <div class="timer-cube rounded-2xl py-2.5 text-center">
-              <div id="tDays" class="text-xl font-black tabular-nums leading-none">00</div>
-              <div class="text-[9.5px] font-bold text-[#F5B8CE] mt-1">HARI</div>
-            </div>
-            <div class="timer-cube rounded-2xl py-2.5 text-center">
-              <div id="tHours" class="text-xl font-black tabular-nums leading-none">00</div>
-              <div class="text-[9.5px] font-bold text-[#F5B8CE] mt-1">JAM</div>
-            </div>
-            <div class="timer-cube rounded-2xl py-2.5 text-center">
-              <div id="tMins" class="text-xl font-black tabular-nums leading-none">00</div>
-              <div class="text-[9.5px] font-bold text-[#F5B8CE] mt-1">MENIT</div>
-            </div>
-            <div class="timer-cube rounded-2xl py-2.5 text-center">
-              <div id="tSecs" class="text-xl font-black tabular-nums leading-none">00</div>
-              <div class="text-[9.5px] font-bold text-[#F5B8CE] mt-1">DETIK</div>
+          <!-- SINGLE ICON INSIDE WEB -->
+          <div class="flex items-center gap-3.5">
+            <img src="giveaway-icon.png" onerror="this.style.display='none'" alt="Archie'pelago Giveaway" class="w-16 h-16 sm:w-18 sm:h-18 rounded-2xl border-[2.5px] border-[#4A2036] shadow-[3px_3px_0px_#4A2036] shrink-0 bg-[#FFF0F6] object-cover" />
+            <div class="space-y-1 min-w-0">
+              <h1 id="campTitle" class="text-xl sm:text-2xl font-black text-[#4A2036] leading-snug">Giveaway Archie'pelago</h1>
+              <p id="campSubtitle" class="text-xs sm:text-sm font-bold text-[#7A4961] leading-relaxed"></p>
             </div>
           </div>
-          <div id="endsAtLabel" class="text-[10.5px] font-bold text-[#9A637B] text-center"></div>
-        </div>
 
-        <!-- MINI HOW-IT-WORKS PILLS -->
-        <div class="grid grid-cols-3 gap-2 pt-1 text-center">
-          <div class="rounded-2xl bg-[#FFF5F8] border border-[#F5C2D7] px-2 py-2">
-            <div class="text-sm">✍️</div>
-            <div class="text-[10px] font-black text-[#4A2036] mt-0.5">1. Isi @X &amp; SS</div>
+          <!-- PRIZE BAR -->
+          <div class="rounded-2xl bg-[#FFF3B0] border-[2.5px] border-[#4A2036] shadow-[3px_3px_0px_#4A2036] p-3.5 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="mono-y2k text-[10px] font-extrabold uppercase text-[#9B2358]">🏆 HADIAH UTAMA</div>
+              <div id="campPrizeLabel" class="text-sm sm:text-base font-black text-[#4A2036] mt-0.5">-</div>
+            </div>
+            <span id="campWinnerCountBadge" class="px-3 py-1 rounded-lg bg-[#4A2036] text-[#FFE066] text-[11px] font-black">🎯 1 Pemenang</span>
           </div>
-          <div class="rounded-2xl bg-[#FFF9EE] border border-[#F5D6A8] px-2 py-2">
-            <div class="text-sm">🔐</div>
-            <div class="text-[10px] font-black text-[#4A2036] mt-0.5">2. Simpan PIN</div>
-          </div>
-          <div class="rounded-2xl bg-[#F8F0FF] border border-[#DFC8FF] px-2 py-2">
-            <div class="text-sm">🎁</div>
-            <div class="text-[10px] font-black text-[#4A2036] mt-0.5">3. Klaim ARCHIEE-</div>
+
+          <!-- RETRO COUNTDOWN -->
+          <div class="pt-1 space-y-2">
+            <div id="timerCaption" class="mono-y2k text-[10.5px] font-extrabold uppercase text-[#7A4961] text-center">⏳ COUNTDOWN TIMER</div>
+            <div class="grid grid-cols-4 gap-2 max-w-sm mx-auto">
+              <div class="timer-cell py-2.5 text-center">
+                <div id="tDays" class="mono-y2k text-xl font-black leading-none">00</div>
+                <div class="text-[9px] font-extrabold text-[#F5B8CE] mt-1">HARI</div>
+              </div>
+              <div class="timer-cell py-2.5 text-center">
+                <div id="tHours" class="mono-y2k text-xl font-black leading-none">00</div>
+                <div class="text-[9px] font-extrabold text-[#F5B8CE] mt-1">JAM</div>
+              </div>
+              <div class="timer-cell py-2.5 text-center">
+                <div id="tMins" class="mono-y2k text-xl font-black leading-none">00</div>
+                <div class="text-[9px] font-extrabold text-[#F5B8CE] mt-1">MENIT</div>
+              </div>
+              <div class="timer-cell py-2.5 text-center">
+                <div id="tSecs" class="mono-y2k text-xl font-black leading-none">00</div>
+                <div class="text-[9px] font-extrabold text-[#F5B8CE] mt-1">DETIK</div>
+              </div>
+            </div>
+            <div id="endsAtLabel" class="text-[10.5px] font-bold text-[#7A4961] text-center"></div>
           </div>
         </div>
       </section>
 
-      <!-- WINNERS SECTION -->
-      <section id="winnersSection" class="hidden ticket-card rounded-[30px] p-5 sm:p-6 border-[#D83162] bg-gradient-to-b from-[#FFF0F6]/95 to-white/95 space-y-4 pop-in">
-        <div class="text-center space-y-1">
-          <div class="text-3xl">🎉🏆🎉</div>
-          <h2 class="text-lg sm:text-xl font-black text-[#4A2036]">Selamat untuk Pemenang Giveaway!</h2>
-          <p class="text-xs font-semibold text-[#7A4961]">Kalau username X kamu ada di bawah ini, masukin PIN tiket kamu buat buka kode <b class="text-[#D83162]">ARCHIEE-</b> yaa!</p>
+      <!-- WINDOW 2: WINNERS ANNOUNCEMENT -->
+      <section id="winnersSection" class="hidden y2k-win pop-in">
+        <div class="y2k-bar bg-[#FFF3B0]">
+          <span class="mono-y2k text-[11px] font-extrabold">🏆 pemenang_resmi.exe</span>
+          <div class="flex gap-1"><span class="y2k-ctrl">_</span><span class="y2k-ctrl">□</span><span class="y2k-ctrl">×</span></div>
         </div>
-
-        <div id="winnersList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
-
-        <div class="rounded-2xl bg-white/95 border-2 border-[#F5B8CE] p-4 space-y-3">
-          <div class="text-xs font-black text-[#4A2036]">🔐 Buka Kode Hadiah Pemenang</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <input id="claimUsernameInput" type="text" placeholder="@username_x_kamu" class="w-full px-3.5 py-2.5 rounded-xl border border-[#F5B8CE] bg-[#FFF9FB] text-xs font-extrabold text-[#4A2036] focus:outline-none focus:border-[#D83162]" />
-            <input id="claimPinInput" type="text" maxlength="6" placeholder="PIN Tiket 4 digit" class="w-full px-3.5 py-2.5 rounded-xl border border-[#F5B8CE] bg-[#FFF9FB] text-xs font-mono font-extrabold text-[#4A2036] focus:outline-none focus:border-[#D83162]" />
+        <div class="p-5 sm:p-6 space-y-4">
+          <div class="text-center space-y-1">
+            <div class="text-3xl">🎉🏆🎉</div>
+            <h2 class="text-lg sm:text-xl font-black text-[#4A2036]">Selamat untuk Pemenang Giveaway!</h2>
+            <p class="text-xs font-bold text-[#7A4961]">Masukin username X &amp; PIN tiket kamu buat buka kode unik <b class="text-[#D83162]">ARCHIEE-</b> yaa!</p>
           </div>
-          <button id="btnRevealPrizeCode" type="button" class="w-full py-2.5 rounded-2xl sweet-btn text-xs font-black cursor-pointer">✨ Cek &amp; Buka Kode Hadiahku</button>
-          <div id="claimResultBox" class="hidden rounded-2xl p-3.5 text-xs space-y-2"></div>
-        </div>
-      </section>
-
-      <!-- RULES CARD -->
-      <section id="rulesSection" class="ticket-card rounded-[28px] p-5 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <h2 class="text-sm sm:text-base font-black text-[#4A2036]">📋 Syarat Ikut Giveaway</h2>
-          <span class="px-2.5 py-0.5 rounded-full bg-[#FFE4EE] text-[#9B2358] text-[10px] font-black">Wajib SS Bukti</span>
-        </div>
-        <ol id="rulesList" class="space-y-2 text-xs font-bold text-[#5C3147] list-decimal list-inside"></ol>
-      </section>
-
-      <!-- ENTRY FORM -->
-      <section id="formSection" class="ticket-card rounded-[30px] p-5 sm:p-6 space-y-4">
-        <div>
-          <h2 class="text-sm sm:text-base font-black text-[#4A2036]">✍️ Daftar Giveaway Sekarang</h2>
-          <p class="text-[11.5px] font-semibold text-[#7A4961] mt-0.5">Masukin username X (Twitter) kamu dan upload screenshot bukti syarat.</p>
-        </div>
-
-        <form id="gwEntryForm" class="space-y-4">
-          <div class="space-y-1.5">
-            <label for="inpTwitter" class="block text-xs font-black text-[#4A2036]">Username X / Twitter</label>
-            <div class="relative">
-              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-black text-[#D83162]">@</span>
-              <input id="inpTwitter" type="text" required autocomplete="off" placeholder="username_kamu (tanpa spasi)" class="w-full pl-8 pr-4 py-3 rounded-2xl border-2 border-[#F5B8CE] bg-white/95 text-sm font-extrabold text-[#4A2036] focus:outline-none focus:border-[#D83162] transition" />
+          <div id="winnersList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          <div class="rounded-2xl bg-[#FFF5F8] border-2 border-[#4A2036] p-4 space-y-3">
+            <div class="text-xs font-black text-[#4A2036]">🔐 Buka Kode Hadiah Pemenang</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="claimUsernameInput" type="text" placeholder="@username_x_kamu" class="w-full px-3 py-2.5 rounded-xl border-2 border-[#4A2036] bg-white text-xs font-extrabold text-[#4A2036] focus:outline-none" />
+              <input id="claimPinInput" type="text" maxlength="6" placeholder="PIN Tiket 4 digit" class="w-full px-3 py-2.5 rounded-xl border-2 border-[#4A2036] bg-white text-xs mono-y2k font-extrabold text-[#4A2036] focus:outline-none" />
             </div>
-            <p class="text-[10.5px] font-semibold text-[#9A637B]">1 username X cuma bisa daftar 1x per event biar adil yaa~</p>
+            <button id="btnRevealPrizeCode" type="button" class="w-full py-2.5 y2k-btn text-xs font-black cursor-pointer">✨ Cek &amp; Buka Kode Hadiahku</button>
+            <div id="claimResultBox" class="hidden rounded-xl p-3.5 text-xs space-y-2"></div>
           </div>
-
-          <div class="space-y-1.5">
-            <label class="block text-xs font-black text-[#4A2036]">Upload SS Bukti Syarat (1–3 Gambar)</label>
-            <label for="inpProofFiles" class="flex flex-col items-center justify-center gap-1.5 p-5 rounded-2xl border-2 border-dashed border-[#F5B8CE] bg-gradient-to-b from-[#FFF9FB] to-[#FFF0F6]/70 hover:from-[#FFF0F6] hover:to-[#FFE4EE]/70 transition cursor-pointer text-center">
-              <span class="text-2xl">📸</span>
-              <span class="text-xs font-black text-[#4A2036]">Klik untuk pilih screenshot bukti</span>
-              <span class="text-[10.5px] font-semibold text-[#9A637B]">Bisa pilih sampai 3 gambar sekaligus</span>
-            </label>
-            <input id="inpProofFiles" type="file" accept="image/*" multiple class="hidden" />
-            <div id="proofPreviewGrid" class="hidden grid-cols-3 gap-2 pt-2"></div>
-          </div>
-
-          <div id="formErrorMsg" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs font-bold text-rose-700"></div>
-
-          <button id="btnSubmitEntry" type="submit" class="w-full py-3.5 rounded-2xl sweet-btn text-sm font-black cursor-pointer">
-            🎀 Kirim &amp; Ambil Tiket Giveaway
-          </button>
-        </form>
-      </section>
-
-      <!-- WAITING SPIN -->
-      <section id="waitingSpinBox" class="hidden ticket-card rounded-[28px] p-6 text-center space-y-2 pop-in">
-        <div class="text-3xl animate-bounce">🎡</div>
-        <h2 class="text-base font-black text-[#4A2036]">Pendaftaran Udah Ditutup!</h2>
-        <p class="text-xs font-semibold text-[#7A4961] max-w-md mx-auto leading-relaxed">
-          Mimin Archie lagi cek bukti SS peserta dan siapin Spin The Wheel. Cek lagi halaman ini sebentar lagi buat lihat pengumuman pemenangnya yaa~
-        </p>
-      </section>
-
-      <!-- MY TICKET RECEIPT -->
-      <section id="myTicketCard" class="hidden ticket-card rounded-[30px] p-5 border-[#D83162]/45 bg-gradient-to-br from-[#FFF0F6]/90 via-white/95 to-[#FFF9EE]/90 space-y-3 pop-in">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-black text-[#B82555]">🎟️ Tiket Giveaway Kamu Tersimpan!</span>
-          <span class="px-2.5 py-0.5 rounded-full bg-[#FFE4EE] border border-[#F5B8CE] text-[#9B2358] text-[10px] font-black">✅ Terdaftar</span>
         </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <div class="rounded-2xl bg-white border border-[#F5B8CE] p-3">
-            <div class="text-[10px] font-bold text-[#9A637B]">Username X</div>
-            <div id="myTicketUser" class="text-sm font-black text-[#4A2036] mt-0.5 truncate">@-</div>
-          </div>
-          <div class="rounded-2xl bg-[#4A2036] border border-[#F5B8CE] p-3 text-[#FFE066]">
-            <div class="text-[10px] font-bold text-[#F5B8CE]">PIN Rahasia Klaim</div>
-            <div class="flex items-center justify-between gap-1 mt-0.5">
-              <span id="myTicketPin" class="text-base font-mono font-black tracking-widest">----</span>
-              <button id="btnCopyMyPin" type="button" class="px-2 py-0.5 rounded-lg bg-white/15 hover:bg-white/25 text-[10px] font-black text-white cursor-pointer">Salin</button>
+      </section>
+
+      <!-- WINDOW 3: RULES.TXT -->
+      <section id="rulesSection" class="y2k-win">
+        <div class="y2k-bar bg-[#E9D8FD]">
+          <span class="mono-y2k text-[11px] font-extrabold">📋 syarat_wajib.txt</span>
+          <div class="flex gap-1"><span class="y2k-ctrl">_</span><span class="y2k-ctrl">□</span><span class="y2k-ctrl">×</span></div>
+        </div>
+        <div class="p-5 space-y-2.5">
+          <ol id="rulesList" class="space-y-2 text-xs font-bold text-[#4A2036] list-decimal list-inside"></ol>
+        </div>
+      </section>
+
+      <!-- WINDOW 4: DAFTAR_DISINI.EXE -->
+      <section id="formSection" class="y2k-win">
+        <div class="y2k-bar bg-[#D8F8E8]">
+          <span class="mono-y2k text-[11px] font-extrabold">✍️ daftar_giveaway.exe</span>
+          <div class="flex gap-1"><span class="y2k-ctrl">_</span><span class="y2k-ctrl">□</span><span class="y2k-ctrl">×</span></div>
+        </div>
+        <div class="p-5 sm:p-6 space-y-4">
+          <form id="gwEntryForm" class="space-y-4">
+            <div class="space-y-1.5">
+              <label for="inpTwitter" class="block text-xs font-black text-[#4A2036]">Username X / Twitter</label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-black text-[#D83162]">@</span>
+                <input id="inpTwitter" type="text" required autocomplete="off" placeholder="username_kamu (tanpa spasi)" class="w-full pl-8 pr-4 py-3 rounded-xl border-2 border-[#4A2036] bg-[#FFFDF7] text-sm font-extrabold text-[#4A2036] focus:outline-none focus:bg-white transition" />
+              </div>
+              <p class="text-[10.5px] font-bold text-[#7A4961]">1 username X cuma bisa daftar 1x per event biar adil yaa~</p>
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="block text-xs font-black text-[#4A2036]">Upload SS Bukti Syarat (1–3 Gambar)</label>
+              <label for="inpProofFiles" class="flex flex-col items-center justify-center gap-1.5 p-5 rounded-xl border-2 border-dashed border-[#4A2036] bg-[#FFF5F8] hover:bg-[#FFE4EE] transition cursor-pointer text-center">
+                <span class="text-2xl">📸</span>
+                <span class="text-xs font-black text-[#4A2036]">Klik untuk pilih screenshot bukti</span>
+                <span class="text-[10.5px] font-bold text-[#7A4961]">Bisa pilih sampai 3 gambar sekaligus</span>
+              </label>
+              <input id="inpProofFiles" type="file" accept="image/*" multiple class="hidden" />
+              <div id="proofPreviewGrid" class="hidden grid-cols-3 gap-2 pt-2"></div>
+            </div>
+
+            <div id="formErrorMsg" class="hidden rounded-xl bg-rose-50 border-2 border-rose-400 px-3.5 py-2.5 text-xs font-bold text-rose-700"></div>
+
+            <button id="btnSubmitEntry" type="submit" class="w-full py-3.5 y2k-btn text-sm font-black cursor-pointer">
+              🎀 Kirim &amp; Ambil Tiket Giveaway
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- WAITING FOR SPIN WINDOW -->
+      <section id="waitingSpinBox" class="hidden y2k-win pop-in">
+        <div class="y2k-bar bg-[#FFF3B0]">
+          <span class="mono-y2k text-[11px] font-extrabold">🎡 menunggu_undian.exe</span>
+          <div class="flex gap-1"><span class="y2k-ctrl">_</span><span class="y2k-ctrl">□</span><span class="y2k-ctrl">×</span></div>
+        </div>
+        <div class="p-6 text-center space-y-2">
+          <div class="text-3xl animate-bounce">🎡</div>
+          <h2 class="text-base font-black text-[#4A2036]">Pendaftaran Udah Ditutup!</h2>
+          <p class="text-xs font-bold text-[#7A4961] max-w-md mx-auto">Mimin Archie lagi cek bukti SS peserta dan siapin Spin The Wheel. Cek lagi halaman ini sebentar lagi yaa~</p>
+        </div>
+      </section>
+
+      <!-- MY TICKET WINDOW -->
+      <section id="myTicketCard" class="hidden y2k-win pop-in">
+        <div class="y2k-bar bg-[#FFE4EE]">
+          <span class="mono-y2k text-[11px] font-extrabold">🎟️ tiket_kamu.dat</span>
+          <span class="px-2 py-0.5 rounded-md bg-[#D8F8E8] border border-[#4A2036] text-[9.5px] font-black">✅ TERSIMPAN</span>
+        </div>
+        <div class="p-5 space-y-3">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="rounded-xl bg-[#FFFDF7] border-2 border-[#4A2036] p-3">
+              <div class="text-[10px] font-bold text-[#7A4961]">Username X</div>
+              <div id="myTicketUser" class="text-sm font-black text-[#4A2036] mt-0.5 truncate">@-</div>
+            </div>
+            <div class="rounded-xl bg-[#4A2036] border-2 border-[#4A2036] p-3 text-[#FFE066]">
+              <div class="text-[10px] font-bold text-[#F5B8CE]">PIN Rahasia Klaim</div>
+              <div class="flex items-center justify-between gap-1 mt-0.5">
+                <span id="myTicketPin" class="mono-y2k text-base font-black tracking-widest">----</span>
+                <button id="btnCopyMyPin" type="button" class="px-2 py-0.5 rounded-md bg-[#FFE066] text-[#4A2036] text-[10px] font-black cursor-pointer">Salin</button>
+              </div>
             </div>
           </div>
+          <p class="text-[11px] font-bold text-[#5C3147] leading-relaxed">
+            📌 <b>Simpan atau screenshot PIN ini!</b> Kalau nanti kamu menang, masukin PIN ini buat buka kode hadiah <b class="text-[#D83162]">ARCHIEE-</b> kamu.
+          </p>
         </div>
-        <p class="text-[11px] font-bold text-[#6D3B53] leading-relaxed">
-          📌 <b>Simpan atau screenshot PIN ini!</b> Kalau nanti username kamu kepilih saat Spin The Wheel, masukin PIN ini di kolom klaim buat buka kode hadiah <b class="text-[#D83162]">ARCHIEE-</b> kamu.
-        </p>
       </section>
 
     </div>
@@ -418,14 +381,14 @@
     const $ = (id) => document.getElementById(id);
 
     function fireConfetti() {
-      const colors = ['#D83162', '#FF85A1', '#FFE066', '#C8A2FF', '#FFB3C6', '#7AD8B5'];
+      const colors = ['#D83162', '#FF85B3', '#FFE066', '#C8A2FF', '#7AD8B5', '#FFB3C6'];
       for (let i = 0; i < 28; i++) {
         const p = document.createElement('div');
         p.className = 'confetti-piece';
         p.style.left = (10 + Math.random() * 80) + 'vw';
         p.style.width = (7 + Math.random() * 6) + 'px';
         p.style.height = (7 + Math.random() * 6) + 'px';
-        p.style.borderRadius = Math.random() > 0.4 ? '999px' : '3px';
+        p.style.borderRadius = Math.random() > 0.4 ? '999px' : '2px';
         p.style.background = colors[i % colors.length];
         p.style.setProperty('--dx', ((Math.random() - 0.5) * 180) + 'px');
         p.style.setProperty('--rot', ((Math.random() - 0.5) * 720) + 'deg');
@@ -497,12 +460,8 @@
         $('myTicketUser').textContent = saved.twitter_username;
         $('myTicketPin').textContent = saved.claim_pin || '----';
         $('myTicketCard').classList.remove('hidden');
-        if ($('claimUsernameInput') && !$('claimUsernameInput').value) {
-          $('claimUsernameInput').value = saved.twitter_username;
-        }
-        if ($('claimPinInput') && !$('claimPinInput').value && saved.claim_pin) {
-          $('claimPinInput').value = saved.claim_pin;
-        }
+        if ($('claimUsernameInput') && !$('claimUsernameInput').value) $('claimUsernameInput').value = saved.twitter_username;
+        if ($('claimPinInput') && !$('claimPinInput').value && saved.claim_pin) $('claimPinInput').value = saved.claim_pin;
       } catch (_) {}
     }
 
@@ -517,9 +476,9 @@
       grid.classList.remove('hidden');
       grid.classList.add('grid');
       grid.innerHTML = compressedProofs.map((src, idx) => `
-        <div class="relative rounded-2xl overflow-hidden border-2 border-[#F5B8CE] bg-white aspect-square shadow-xs">
+        <div class="relative rounded-xl overflow-hidden border-2 border-[#4A2036] bg-white aspect-square shadow-[2px_2px_0px_#4A2036]">
           <img src="${src}" alt="Bukti ${idx + 1}" class="w-full h-full object-cover" />
-          <button type="button" data-rm-proof="${idx}" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-[#4A2036]/85 text-white text-[10px] font-black cursor-pointer">✕</button>
+          <button type="button" data-rm-proof="${idx}" class="absolute top-1 right-1 w-6 h-6 rounded-md bg-[#4A2036] text-[#FFE066] text-[10px] font-black cursor-pointer">✕</button>
         </div>
       `).join('');
       grid.querySelectorAll('[data-rm-proof]').forEach((btn) => {
@@ -533,20 +492,12 @@
     function startCountdown(endsAtIso) {
       if (countdownTimer) clearInterval(countdownTimer);
       const targetMs = new Date(endsAtIso).getTime();
-
       const tick = () => {
-        const now = Date.now();
-        const diff = Math.max(0, targetMs - now);
-        const days = Math.floor(diff / 86400000);
-        const hrs = Math.floor((diff % 86400000) / 3600000);
-        const mins = Math.floor((diff % 3600000) / 60000);
-        const secs = Math.floor((diff % 60000) / 1000);
-
-        $('tDays').textContent = String(days).padStart(2, '0');
-        $('tHours').textContent = String(hrs).padStart(2, '0');
-        $('tMins').textContent = String(mins).padStart(2, '0');
-        $('tSecs').textContent = String(secs).padStart(2, '0');
-
+        const diff = Math.max(0, targetMs - Date.now());
+        $('tDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        $('tHours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+        $('tMins').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        $('tSecs').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
         updateCampaignPhaseUI(diff <= 0);
       };
       tick();
@@ -562,26 +513,26 @@
       const winSec = $('winnersSection');
 
       if (st === 'ANNOUNCED') {
-        badge.className = 'px-3 py-1 rounded-full bg-[#FFE0EC] border border-[#D83162] text-[#D83162] text-[11px] font-black';
+        badge.className = 'px-3 py-1 rounded-lg bg-[#FFE4EE] y2k-pill text-[#D83162] text-[11px] font-black';
         badge.textContent = '🎉 Pemenang Diumumkan!';
         formSec.classList.add('hidden');
         waitSec.classList.add('hidden');
         winSec.classList.remove('hidden');
-        $('timerCaption').textContent = '🏁 Event Selesai';
+        $('timerCaption').textContent = '🏁 EVENT SELESAI';
       } else if (st === 'CLOSED' || isExpired) {
-        badge.className = 'px-3 py-1 rounded-full bg-amber-50 border border-amber-300 text-amber-800 text-[11px] font-black';
-        badge.textContent = '⏳ Menunggu Pengumuman Spin';
+        badge.className = 'px-3 py-1 rounded-lg bg-[#FFF3B0] y2k-pill text-[#4A2036] text-[11px] font-black';
+        badge.textContent = '⏳ Menunggu Undian Spin';
         formSec.classList.add('hidden');
         waitSec.classList.remove('hidden');
         winSec.classList.add('hidden');
-        $('timerCaption').textContent = '⏰ Waktu Pendaftaran Berakhir';
+        $('timerCaption').textContent = '⏰ PENDAFTARAN BERAKHIR';
       } else {
-        badge.className = 'px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-black';
+        badge.className = 'px-3 py-1 rounded-lg bg-[#D8F8E8] y2k-pill text-[#166534] text-[11px] font-black';
         badge.textContent = '🟢 Pendaftaran Dibuka';
         formSec.classList.remove('hidden');
         waitSec.classList.add('hidden');
         winSec.classList.add('hidden');
-        $('timerCaption').textContent = '⏳ Batas Waktu Pendaftaran';
+        $('timerCaption').textContent = '⏳ COUNTDOWN TIMER';
       }
     }
 
@@ -604,15 +555,12 @@
 
         activeCampaign = camps[0];
         $('campaignWrap').classList.remove('hidden');
-
         $('campTitle').textContent = activeCampaign.title || "Giveaway Archie'pelago";
         $('campSubtitle').textContent = activeCampaign.subtitle || '';
         $('campPrizeLabel').textContent = activeCampaign.prize_label || "Hadiah Spesial Archie'pelago";
         $('campWinnerCountBadge').textContent = `🎯 ${activeCampaign.winner_count || 1} Pemenang`;
         $('endsAtLabel').textContent = 'Ditutup: ' + formatWibDate(activeCampaign.ends_at);
-        if (activeCampaign.customer_web_url) {
-          $('navStoreLink').href = activeCampaign.customer_web_url;
-        }
+        if (activeCampaign.customer_web_url) $('navStoreLink').href = activeCampaign.customer_web_url;
 
         const rules = Array.isArray(activeCampaign.rules_json) ? activeCampaign.rules_json : [];
         if (rules.length) {
@@ -633,25 +581,27 @@
         const winners = list.filter((e) => e.status === 'WINNER');
         if (winners.length) {
           $('winnersList').innerHTML = winners.map((w, i) => `
-            <div class="rounded-2xl bg-white border-2 border-[#F5B8CE] px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-xs">
+            <div class="rounded-xl bg-[#FFFDF7] border-2 border-[#4A2036] shadow-[2px_2px_0px_#4A2036] px-3 py-2 flex items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
-                <span class="w-6 h-6 rounded-full bg-[#4A2036] text-[#FFE066] text-[10px] font-black flex items-center justify-center shrink-0">#${i + 1}</span>
+                <span class="w-6 h-6 rounded-md bg-[#4A2036] text-[#FFE066] text-[10px] font-black flex items-center justify-center shrink-0">#${i + 1}</span>
                 <span class="text-xs font-black text-[#4A2036] truncate">${escapeHtml(w.twitter_username)}</span>
               </div>
-              <span class="text-[10px] font-extrabold ${w.redeemed_at ? 'text-emerald-600' : 'text-[#D83162]'}">${w.redeemed_at ? '✅ Ditukar' : '🎁 Pemenang'}</span>
+              <span class="text-[10px] font-black ${w.redeemed_at ? 'text-emerald-700' : 'text-[#D83162]'}">${w.redeemed_at ? '✅ Ditukar' : '🎁 Menang'}</span>
             </div>
           `).join('');
         } else {
-          $('winnersList').innerHTML = '<div class="col-span-2 text-center text-xs font-bold text-[#9A637B] py-2">Daftar pemenang akan muncul di sini~</div>';
+          $('winnersList').innerHTML = '<div class="col-span-2 text-center text-xs font-bold text-[#7A4961] py-2">Daftar pemenang akan muncul di sini~</div>';
         }
 
         renderSavedTicket(activeCampaign.id);
         startCountdown(activeCampaign.ends_at);
       } catch (err) {
         $('loadingBox').innerHTML = `
-          <div class="text-3xl">⚠️</div>
-          <div class="text-sm font-black text-rose-700">Tabel Giveaway belum aktif di Supabase</div>
-          <div class="text-xs font-semibold text-[#7A4961]">Jalankan dulu file <code>giveaway_supabase_setup.sql</code> di Supabase SQL Editor.</div>
+          <div class="p-8 text-center space-y-2">
+            <div class="text-3xl">⚠️</div>
+            <div class="text-sm font-black text-rose-700">Tabel Giveaway belum aktif di Supabase</div>
+            <div class="text-xs font-bold text-[#7A4961]">Jalankan dulu file <code>giveaway_supabase_setup.sql</code> di Supabase SQL Editor.</div>
+          </div>
         `;
       }
     }
@@ -662,10 +612,9 @@
       const files = Array.from(e.target.files || []).slice(0, 3 - compressedProofs.length);
       for (const f of files) {
         try {
-          const dataUrl = await prepareImageFile(f);
-          compressedProofs.push(dataUrl);
+          compressedProofs.push(await prepareImageFile(f));
         } catch (err) {
-          errBox.textContent = err.message || 'Gagal memuat salah satu gambar. Coba screenshot format JPG/PNG yaa.';
+          errBox.textContent = err.message || 'Gagal memuat gambar. Coba format JPG/PNG yaa.';
           errBox.classList.remove('hidden');
         }
       }
@@ -715,9 +664,7 @@
           }
           throw error;
         }
-        if (!inserted || !inserted.id) {
-          throw new Error('Data gagal tersimpan ke server. Coba lagi sebentar yaa.');
-        }
+        if (!inserted || !inserted.id) throw new Error('Data gagal tersimpan ke server.');
 
         localStorage.setItem(getTicketStorageKey(activeCampaign.id), JSON.stringify({
           twitter_username: inserted.twitter_username,
@@ -736,9 +683,7 @@
           .from('giveaway_entries')
           .select('id', { count: 'exact', head: true })
           .eq('campaign_id', activeCampaign.id);
-        if (typeof count === 'number') {
-          $('participantCountBadge').textContent = `👥 ${count} Peserta`;
-        }
+        if (typeof count === 'number') $('participantCountBadge').textContent = `👥 ${count} Peserta`;
       } catch (err) {
         errBox.textContent = err.message || 'Gagal mengirim pendaftaran. Coba lagi sebentar yaa.';
         errBox.classList.remove('hidden');
@@ -765,12 +710,12 @@
       resBox.classList.remove('hidden');
 
       if (!handle || !pin) {
-        resBox.className = 'rounded-2xl p-3.5 text-xs bg-rose-50 border border-rose-200 text-rose-700 font-bold';
+        resBox.className = 'rounded-xl p-3.5 text-xs bg-rose-50 border-2 border-rose-400 text-rose-700 font-bold';
         resBox.textContent = 'Isi username X dan PIN 4-digit kamu dulu yaa~';
         return;
       }
 
-      resBox.className = 'rounded-2xl p-3.5 text-xs bg-[#FFF9FB] border border-[#F5B8CE] text-[#7A4961] font-bold';
+      resBox.className = 'rounded-xl p-3.5 text-xs bg-white border-2 border-[#4A2036] text-[#7A4961] font-bold';
       resBox.textContent = '⏳ Mengecek data pemenang...';
 
       const { data, error } = await sb
@@ -782,14 +727,14 @@
         .maybeSingle();
 
       if (error || !data) {
-        resBox.className = 'rounded-2xl p-3.5 text-xs bg-rose-50 border border-rose-200 text-rose-700 font-bold';
+        resBox.className = 'rounded-xl p-3.5 text-xs bg-rose-50 border-2 border-rose-400 text-rose-700 font-bold';
         resBox.textContent = 'Username X atau PIN tidak cocok. Kalau lupa PIN, langsung DM Mimin Archie pakai akun X asli kamu yaa!';
         return;
       }
 
       if (data.status !== 'WINNER' || !data.reward_code) {
-        resBox.className = 'rounded-2xl p-3.5 text-xs bg-[#FFF5F8] border border-[#F5B8CE] text-[#5C3147] font-bold';
-        resBox.innerHTML = `Yahhh, kali ini <b>${escapeHtml(data.twitter_username)}</b> belum kepilih jadi pemenang 🥺 Makasih banyak udah ikutan, semoga beruntung di giveaway berikutnya yaa! ♡`;
+        resBox.className = 'rounded-xl p-3.5 text-xs bg-[#FFFDF7] border-2 border-[#4A2036] text-[#4A2036] font-bold';
+        resBox.innerHTML = `Yahhh, kali ini <b>${escapeHtml(data.twitter_username)}</b> belum kepilih jadi pemenang 🥺 Makasih banyak udah ikutan yaa! ♡`;
         return;
       }
 
@@ -798,19 +743,19 @@
       const sep = storeBase.includes('?') ? '&' : '?';
       const redeemUrl = `${storeBase}${sep}gw=${encodeURIComponent(data.reward_code)}`;
 
-      resBox.className = 'rounded-2xl p-4 text-xs bg-emerald-50 border-2 border-emerald-300 text-[#4A2036] space-y-2.5';
+      resBox.className = 'rounded-xl p-4 text-xs bg-[#D8F8E8] border-2 border-[#4A2036] text-[#4A2036] space-y-2.5';
       resBox.innerHTML = `
-        <div class="font-black text-emerald-700 text-sm">🎉 YEAY! ${escapeHtml(data.twitter_username)} MENANG GIVEAWAY!</div>
+        <div class="font-black text-sm">🎉 YEAY! ${escapeHtml(data.twitter_username)} MENANG!</div>
         <div class="rounded-xl bg-[#4A2036] text-[#FFE066] px-3.5 py-2.5 flex items-center justify-between gap-2">
           <div>
-            <div class="text-[10px] text-[#F5B8CE] font-bold">KODE UNIK HADIAH KAMU</div>
-            <div class="text-base font-mono font-black tracking-wider">${escapeHtml(data.reward_code)}</div>
+            <div class="text-[10px] text-[#F5B8CE] font-bold">KODE UNIK HADIAH</div>
+            <div class="mono-y2k text-base font-black tracking-wider">${escapeHtml(data.reward_code)}</div>
           </div>
-          <button type="button" id="btnCopyRewardCode" class="px-3 py-1.5 rounded-xl bg-white text-[#4A2036] text-[11px] font-black cursor-pointer">📋 Salin</button>
+          <button type="button" id="btnCopyRewardCode" class="px-3 py-1.5 rounded-lg bg-[#FFE066] text-[#4A2036] text-[11px] font-black cursor-pointer">📋 Salin</button>
         </div>
         ${data.redeemed_at
-          ? `<div class="text-[11px] font-bold text-emerald-700">✅ Kode ini udah ditukarkan (No. Pesanan: <b>${escapeHtml(data.redeemed_order_id || '-')}</b>).</div>`
-          : `<a href="${escapeHtml(redeemUrl)}" class="block w-full text-center py-2.5 rounded-xl sweet-btn text-xs font-black">🛍️ Tukar Kode di Web Customer Sekarang</a>`
+          ? `<div class="text-[11px] font-black">✅ Kode ini udah ditukarkan (No. Pesanan: ${escapeHtml(data.redeemed_order_id || '-')}).</div>`
+          : `<a href="${escapeHtml(redeemUrl)}" class="block w-full text-center py-2.5 y2k-btn text-xs font-black">🛍️ Tukar Kode di Web Customer</a>`
         }
       `;
       const copyBtn = document.getElementById('btnCopyRewardCode');
