@@ -322,7 +322,16 @@
 
             <div id="formErrorMsg" class="hidden rounded-xl bg-rose-50 border-2 border-rose-400 px-3.5 py-2.5 text-xs font-bold text-rose-700"></div>
 
-            <button id="btnSubmitEntry" type="submit" class="w-full py-3.5 y2k-btn text-sm font-black cursor-pointer">
+            
+          <!-- #14 SLOT NOMOR KEBERUNTUNGAN (Tampil otomatis saat mode LUCKY_SLOT) -->
+          <div id="slotPickerWrap" class="hidden rounded-xl bg-[#FFFDF7] border-2 border-[#4A2036] p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="mono-y2k text-[11px] font-black text-[#4A2036]">🔢 Pilih Nomor Keberuntungan</span>
+              <span id="slotChosenBadge" class="px-2 py-0.5 rounded-full bg-[#FFE4EE] border border-[#4A2036] text-[10px] font-black text-[#D83162]">Belum dipilih</span>
+            </div>
+            <div id="slotGridBox" class="grid grid-cols-10 gap-1 max-h-44 overflow-y-auto p-1"></div>
+          </div>
+          <button id="btnSubmitEntry" type="submit" class="w-full py-3.5 y2k-btn text-sm font-black cursor-pointer">
               🎀 Kirim &amp; Ambil Tiket Giveaway
             </button>
           </form>
@@ -645,6 +654,10 @@
 
       const btn = $('btnSubmitEntry');
       btn.disabled = true;
+      if (typeof window.__gwValidateBeforeSubmit === 'function' && !window.__gwValidateBeforeSubmit()) {
+        btn.disabled = false;
+        return;
+      }
       btn.textContent = '⏳ Mengirim data...';
 
       try {
@@ -656,7 +669,8 @@
             twitter_username: handle,
             proof_images: compressedProofs,
             claim_pin: pin,
-            status: 'PENDING'
+            status: 'PENDING',
+            note: (typeof window.__gwBuildEntryNote === 'function') ? window.__gwBuildEntryNote() : ''
           })
           .select('id, twitter_username, claim_pin')
           .single();
@@ -723,7 +737,7 @@
 
       const { data, error } = await sb
         .from('giveaway_entries')
-        .select('twitter_username, status, reward_code, redeemed_at, redeemed_order_id')
+        .select('id, twitter_username, status, reward_code, redeemed_at, redeemed_order_id, note')
         .eq('campaign_id', activeCampaign.id)
         .eq('twitter_username', handle)
         .eq('claim_pin', pin)
@@ -746,6 +760,10 @@
       const sep = storeBase.includes('?') ? '&' : '?';
       const redeemUrl = `${storeBase}${sep}gw=${encodeURIComponent(data.reward_code)}`;
 
+      if (typeof window.__gwRenderInteractiveWinner === 'function' &&
+          window.__gwRenderInteractiveWinner(resBox, data, activeCampaign, redeemUrl, sb, escapeHtml, fireConfetti)) {
+        return;
+      }
       resBox.className = 'rounded-xl p-4 text-xs bg-[#D8F8E8] border-2 border-[#4A2036] text-[#4A2036] space-y-2.5';
       resBox.innerHTML = `
         <div class="font-black text-sm">🎉 YEAY! ${escapeHtml(data.twitter_username)} MENANG!</div>
@@ -773,5 +791,217 @@
 
     loadActiveGiveaway();
   </script>
+
+<!-- ARCHIE_GW_5MODES_V1 -->
+<script>
+(function() {
+  var chosenSlot = null;
+  var activeMode = 'CLASSIC_SPIN';
+
+  function parseJsonSafe(raw, fb) {
+    if (!raw) return fb;
+    if (typeof raw === 'object') return raw;
+    try { return JSON.parse(String(raw)); } catch (e) { return fb; }
+  }
+
+  function getCampCfg(camp) {
+    var cfg = parseJsonSafe(camp && camp.prize_product_keyword, {});
+    return (cfg && typeof cfg === 'object') ? cfg : {};
+  }
+
+  window.__gwBuildEntryNote = function() {
+    if (activeMode === 'LUCKY_SLOT' && chosenSlot) {
+      return JSON.stringify({ slotNumber: chosenSlot });
+    }
+    return '';
+  };
+
+  window.__gwValidateBeforeSubmit = function() {
+    if (activeMode === 'LUCKY_SLOT' && !chosenSlot) {
+      alert('Pilih 1 nomor keberuntungan dulu yaa di kotak angka 1–100!');
+      return false;
+    }
+    return true;
+  };
+
+  async function initSlotPickerIfNeeded() {
+    try {
+      if (typeof activeCampaign === 'undefined' || !activeCampaign || typeof sb === 'undefined') return;
+      var cfg = getCampCfg(activeCampaign);
+      activeMode = cfg.mode || 'CLASSIC_SPIN';
+      var wrap = document.getElementById('slotPickerWrap');
+      if (!wrap) return;
+      if (activeMode !== 'LUCKY_SLOT') {
+        wrap.classList.add('hidden');
+        return;
+      }
+      wrap.classList.remove('hidden');
+      var maxN = Math.max(10, Math.min(200, Number(cfg.slotMax) || 100));
+      var r = await sb.from('giveaway_entries').select('note').eq('campaign_id', activeCampaign.id);
+      var taken = {};
+      (r.data || []).forEach(function(row) {
+        var n = parseJsonSafe(row.note, {});
+        if (n && n.slotNumber) taken[Number(n.slotNumber)] = true;
+      });
+      var grid = document.getElementById('slotGridBox');
+      var html = '';
+      for (var i = 1; i <= maxN; i++) {
+        if (taken[i]) {
+          html += '<button type="button" disabled class="py-1 rounded-lg bg-gray-200 text-gray-400 text-[10px] font-black cursor-not-allowed line-through">' + i + '</button>';
+        } else {
+          html += '<button type="button" data-pick-slot="' + i + '" class="slot-num-btn py-1 rounded-lg bg-white hover:bg-[#FFE4EE] border border-[#F5B8CE] text-[#4A2036] text-[10px] font-black cursor-pointer">' + i + '</button>';
+        }
+      }
+      grid.innerHTML = html;
+    } catch (e) {}
+  }
+
+  document.addEventListener('click', function(ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest('[data-pick-slot]') : null;
+    if (!b) return;
+    chosenSlot = Number(b.getAttribute('data-pick-slot'));
+    document.querySelectorAll('.slot-num-btn').forEach(function(x) {
+      var on = Number(x.getAttribute('data-pick-slot')) === chosenSlot;
+      x.className = on
+        ? 'slot-num-btn py-1 rounded-lg bg-[#D83162] text-white border border-[#4A2036] text-[10px] font-black cursor-pointer'
+        : 'slot-num-btn py-1 rounded-lg bg-white hover:bg-[#FFE4EE] border border-[#F5B8CE] text-[#4A2036] text-[10px] font-black cursor-pointer';
+    });
+    var badge = document.getElementById('slotChosenBadge');
+    if (badge) badge.textContent = 'Pilihanmu: #' + chosenSlot;
+  });
+
+  function renderFinalCodeCard(resBox, data, redeemUrl, escapeHtml, extraHeaderHtml) {
+    resBox.className = 'rounded-xl p-4 text-xs bg-[#D8F8E8] border-2 border-[#4A2036] text-[#4A2036] space-y-2.5';
+    resBox.innerHTML =
+      '<div class="font-black text-sm">🎉 YEAY! ' + escapeHtml(data.twitter_username) + ' MENANG!</div>'
+      + (extraHeaderHtml || '')
+      + '<div class="rounded-xl bg-[#4A2036] text-[#FFE066] px-3.5 py-2.5 flex items-center justify-between gap-2">'
+      + '<div><div class="text-[10px] text-[#F5B8CE] font-bold">KODE UNIK HADIAH</div>'
+      + '<div class="mono-y2k text-base font-black tracking-wider">' + escapeHtml(data.reward_code) + '</div></div>'
+      + '<button type="button" id="btnCopyRewardCode" class="px-3 py-1.5 rounded-lg bg-[#FFE066] text-[#4A2036] text-[11px] font-black cursor-pointer">📋 Salin</button>'
+      + '</div>'
+      + (data.redeemed_at
+        ? '<div class="text-[11px] font-black">✅ Kode ini udah ditukarkan (No. Pesanan: ' + escapeHtml(data.redeemed_order_id || '-') + ').</div>'
+        : '<a href="' + escapeHtml(redeemUrl) + '" class="block w-full text-center py-2.5 y2k-btn text-xs font-black">🛍️ Tukar Kode di Web Customer</a>');
+    var copyBtn = document.getElementById('btnCopyRewardCode');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function() {
+        navigator.clipboard && navigator.clipboard.writeText(data.reward_code);
+        copyBtn.textContent = '✅ Tersalin!';
+        setTimeout(function() { copyBtn.textContent = '📋 Salin'; }, 1500);
+      });
+    }
+  }
+
+  window.__gwRenderInteractiveWinner = function(resBox, data, camp, redeemUrl, sbClient, escapeHtml, fireConfettiFn) {
+    var cfg = getCampCfg(camp);
+    var mode = cfg.mode || 'CLASSIC_SPIN';
+    var noteObj = parseJsonSafe(data.note, {});
+
+    // #2 TIERED PODIUM
+    if (mode === 'TIERED_PODIUM' && noteObj.tierLabel) {
+      var pLabel = (noteObj.customPrize && noteObj.customPrize.prizeLabel) ? (' — ' + noteObj.customPrize.prizeLabel) : '';
+      var extra = '<div class="rounded-lg bg-[#FFE066] border border-[#4A2036] px-3 py-1.5 text-[11px] font-black text-[#4A2036]">🏆 ' + escapeHtml(noteObj.tierLabel + pLabel) + '</div>';
+      renderFinalCodeCard(resBox, data, redeemUrl, escapeHtml, extra);
+      return true;
+    }
+
+    // #6 MYSTERY BOX (3 Boxes)
+    if (mode === 'MYSTERY_BOX') {
+      if (noteObj.mysteryBoxOpened && noteObj.customPrize) {
+        var extraM = '<div class="rounded-lg bg-[#FFE4EE] border border-[#4A2036] px-3 py-1.5 text-[11px] font-black text-[#9B2358]">🎁 Isi Kotak Misterimu: ' + escapeHtml(noteObj.customPrize.prizeLabel || noteObj.customPrize.prizeType) + '</div>';
+        renderFinalCodeCard(resBox, data, redeemUrl, escapeHtml, extraM);
+        return true;
+      }
+      var boxes = Array.isArray(cfg.mysteryBoxes) && cfg.mysteryBoxes.length ? cfg.mysteryBoxes : [
+        { label: '🎁 Kotak A', prizeType: 'FREE_ANY', prizeValue: 0, prizeLabel: 'Free 1 Bulan' },
+        { label: '🎀 Kotak B', prizeType: 'DISCOUNT_RP', prizeValue: 15000, prizeLabel: 'Potongan Rp 15.000' },
+        { label: '✨ Kotak C', prizeType: 'DISCOUNT_PCT', prizeValue: 30, prizeLabel: 'Diskon 30%' }
+      ];
+      resBox.className = 'rounded-xl p-4 text-xs bg-[#FFF0F6] border-2 border-[#4A2036] text-[#4A2036] space-y-3 text-center';
+      resBox.innerHTML =
+        '<div class="font-black text-sm">🎁 SELAMAT ' + escapeHtml(data.twitter_username) + '! PILIH 1 KOTAK MISTERI!</div>'
+        + '<div class="text-[11px] font-bold text-[#7A4961]">Klik salah satu kotak di bawah buat buka hadiah rahasiamu~</div>'
+        + '<div class="grid grid-cols-3 gap-2">'
+        + boxes.map(function(b, idx) {
+            return '<button type="button" data-open-mbox="' + idx + '" class="py-4 px-2 rounded-2xl bg-white hover:bg-[#FFE4EE] border-2 border-[#4A2036] shadow-sm cursor-pointer transition hover:-translate-y-1">'
+              + '<div class="text-2xl">🎁</div><div class="text-[10.5px] font-black mt-1">' + escapeHtml(b.label || ('Kotak ' + (idx+1))) + '</div></button>';
+          }).join('')
+        + '</div>';
+      resBox.querySelectorAll('[data-open-mbox]').forEach(function(btn) {
+        btn.addEventListener('click', async function() {
+          var picked = boxes[Math.floor(Math.random() * boxes.length)];
+          noteObj.mysteryBoxOpened = Number(btn.getAttribute('data-open-mbox')) + 1;
+          noteObj.customPrize = {
+            prizeType: picked.prizeType || 'FREE_ANY',
+            prizeValue: Number(picked.prizeValue) || 0,
+            prizeLabel: picked.prizeLabel || 'Hadiah Mystery Box',
+            product: cfg.product || '',
+            duration: cfg.duration || ''
+          };
+          try { await sbClient.from('giveaway_entries').update({ note: JSON.stringify(noteObj) }).eq('id', data.id); } catch (e) {}
+          if (typeof fireConfettiFn === 'function') fireConfettiFn();
+          var extraM2 = '<div class="rounded-lg bg-[#FFE4EE] border border-[#4A2036] px-3 py-1.5 text-[11px] font-black text-[#9B2358]">🎁 Isi Kotak Misterimu: ' + escapeHtml(noteObj.customPrize.prizeLabel) + '</div>';
+          renderFinalCodeCard(resBox, data, redeemUrl, escapeHtml, extraM2);
+        });
+      });
+      return true;
+    }
+
+    // #7 SCRATCH CARD (HTML5 Canvas)
+    if (mode === 'SCRATCH_CARD') {
+      if (noteObj.scratched) {
+        renderFinalCodeCard(resBox, data, redeemUrl, escapeHtml, '<div class="text-[11px] font-black text-[#9B2358]">🪙 Kupon digital sudah digosok!</div>');
+        return true;
+      }
+      resBox.className = 'rounded-xl p-4 text-xs bg-[#FFFDF7] border-2 border-[#4A2036] text-[#4A2036] space-y-2.5 text-center';
+      resBox.innerHTML =
+        '<div class="font-black text-sm">🪙 GOSOK KUPON DIGITALMU, ' + escapeHtml(data.twitter_username) + '!</div>'
+        + '<div class="text-[11px] font-bold text-[#7A4961]">Gosok kotak di bawah pakai jari / mouse untuk membuka kode hadiahmu~</div>'
+        + '<div class="relative mx-auto w-full max-w-[280px] h-[96px] rounded-2xl overflow-hidden border-2 border-[#4A2036] bg-[#4A2036] flex items-center justify-center select-none">'
+        + '<div class="mono-y2k text-lg font-black text-[#FFE066] tracking-widest">' + escapeHtml(data.reward_code) + '</div>'
+        + '<canvas id="gwScratchCanvas" width="280" height="96" class="absolute inset-0 w-full h-full cursor-pointer touch-none"></canvas>'
+        + '</div>';
+      var cvs = document.getElementById('gwScratchCanvas');
+      var ctx = cvs.getContext('2d');
+      ctx.fillStyle = '#F5B8CE';
+      ctx.fillRect(0, 0, cvs.width, cvs.height);
+      ctx.fillStyle = '#4A2036';
+      ctx.font = 'bold 13px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('✨ GOSOK DI SINI ✨', cvs.width / 2, cvs.height / 2 + 5);
+      var scratching = false;
+      var revealed = false;
+      function scratchAt(clientX, clientY) {
+        if (revealed) return;
+        var rect = cvs.getBoundingClientRect();
+        var x = (clientX - rect.left) * (cvs.width / rect.width);
+        var y = (clientY - rect.top) * (cvs.height / rect.height);
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath(); ctx.arc(x, y, 18, 0, Math.PI * 2); ctx.fill();
+        var px = ctx.getImageData(0, 0, cvs.width, cvs.height).data;
+        var cleared = 0;
+        for (var i = 3; i < px.length; i += 16) { if (px[i] === 0) cleared++; }
+        if (cleared / (px.length / 16) > 0.42) {
+          revealed = true;
+          noteObj.scratched = true;
+          sbClient.from('giveaway_entries').update({ note: JSON.stringify(noteObj) }).eq('id', data.id).then(function() {}, function() {});
+          if (typeof fireConfettiFn === 'function') fireConfettiFn();
+          renderFinalCodeCard(resBox, data, redeemUrl, escapeHtml, '<div class="text-[11px] font-black text-[#9B2358]">🪙 Kupon berhasil digosok!</div>');
+        }
+      }
+      cvs.addEventListener('pointerdown', function(e) { scratching = true; scratchAt(e.clientX, e.clientY); });
+      cvs.addEventListener('pointermove', function(e) { if (scratching) scratchAt(e.clientX, e.clientY); });
+      window.addEventListener('pointerup', function() { scratching = false; });
+      return true;
+    }
+
+    return false;
+  };
+
+  setTimeout(initSlotPickerIfNeeded, 900);
+  setTimeout(initSlotPickerIfNeeded, 2200);
+})();
+</script>
 </body>
 </html>
