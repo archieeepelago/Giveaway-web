@@ -328,7 +328,7 @@
           <div class="text-xs font-black text-[#4A2036]">🔐 Buka Kode Hadiah Pemenang</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <input id="claimUsernameInput" type="text" placeholder="@username_x_kamu" class="w-full px-3.5 py-2.5 rounded-xl border border-[#F5C2D7] bg-white text-xs font-extrabold text-[#4A2036] focus:outline-none focus:border-[#D83162] transition" />
-            <input id="claimPinInput" type="text" maxlength="6" placeholder="PIN Tiket 4 digit" class="w-full px-3.5 py-2.5 rounded-xl border border-[#F5C2D7] bg-white text-xs mono-code font-extrabold text-[#4A2036] focus:outline-none focus:border-[#D83162] transition" />
+            <input id="claimPinInput" type="text" maxlength="6" placeholder="PIN Tiket 4 digit" class="w-full px-3.5 py-2.5 rounded-xl border border-[#F5C2D7] bg-white text-xs mono-code font-extrabold text-[#4A2036] focus:outline-none focus:border-[#D83162] transition"  inputmode="numeric"/>
           </div>
           <button id="btnRevealPrizeCode" type="button" class="w-full py-3 sweet-btn text-xs font-black cursor-pointer">✨ Cek &amp; Buka Kode Hadiahku</button>
           <div id="claimResultBox" class="hidden rounded-2xl p-4 text-xs space-y-2.5"></div>
@@ -1236,5 +1236,102 @@
 
     loadActiveGiveaway();
   </script>
+
+<!-- =====================================================
+ARCHIE_ERROR_RADAR_V1 + ARCHIE_OFFLINE_RESILIENCE_V1
+===================================================== -->
+<script>
+(function() {
+  if (window.__ARCHIE_RADAR_INSTALLED__) return;
+  window.__ARCHIE_RADAR_INSTALLED__ = true;
+
+  // 1. Silent Error Radar ke Telegram (rate-limited max 2/session, ignore noise)
+  var errCount = 0;
+  var sentKeys = {};
+  function reportSilentError(kind, msg, src, line) {
+    try {
+      if (errCount >= 2) return;
+      var text = String(msg || '').trim();
+      if (!text) return;
+      if (/ResizeObserver|Script error\.|AbortError|Load failed|Failed to fetch|NetworkError/i.test(text)) return;
+      var key = kind + ':' + text.slice(0, 60);
+      if (sentKeys[key]) return;
+      sentKeys[key] = true;
+      errCount++;
+      var page = (location.pathname.split('/').pop() || document.title || 'web').slice(0, 40);
+      var ua = (navigator.userAgent || '').slice(0, 90);
+      var html = '🚨 <b>SILENT ERROR RADAR (' + page + ')</b>\n'
+        + '• Tipe: <code>' + kind + '</code>\n'
+        + '• Pesan: <code>' + text.replace(/</g, '&lt;').slice(0, 220) + '</code>\n'
+        + (line ? ('• Baris: <code>' + line + '</code>\n') : '')
+        + '• Device: <code>' + ua.replace(/</g, '&lt;') + '</code>';
+      if (typeof sendTelegramNotification === 'function') {
+        sendTelegramNotification(html);
+      } else if (typeof SUPABASE_URL !== 'undefined' && typeof SUPABASE_ANON_KEY !== 'undefined') {
+        fetch(SUPABASE_URL + '/functions/v1/telegram-alerts', {
+          method: 'POST', keepalive: true,
+          headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY },
+          body: JSON.stringify({ mode: 'frontend_ping', html: html })
+        }).catch(function() {});
+      }
+    } catch (e) {}
+  }
+  window.addEventListener('error', function(ev) {
+    if (!ev) return;
+    reportSilentError('JS_ERROR', ev.message || (ev.error && ev.error.message), ev.filename, ev.lineno);
+  });
+  window.addEventListener('unhandledrejection', function(ev) {
+    var r = ev && ev.reason;
+    reportSilentError('PROMISE_REJECTION', (r && r.message) ? r.message : String(r || ''), '', 0);
+  });
+
+  // 2. Offline / Sinyal Lemot Resilience Banner (Archie'pelago style)
+  function ensureNetPill() {
+    var el = document.getElementById('archieNetResiliencePill');
+    if (el) return el;
+    el = document.createElement('div');
+    el.id = 'archieNetResiliencePill';
+    el.setAttribute('role', 'status');
+    el.style.cssText = 'position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-120px);z-index:9999;padding:10px 18px;border-radius:999px;font-family:"Plus Jakarta Sans",sans-serif;font-size:12px;font-weight:800;box-shadow:0 12px 30px rgba(74,32,54,0.22);transition:transform 0.42s cubic-bezier(0.34,1.56,0.64,1),opacity 0.25s ease;opacity:0;pointer-events:none;max-width:92vw;text-align:center;border:1.5px solid #F5C2D7;';
+    document.body.appendChild(el);
+    return el;
+  }
+  function showNetPill(msg, ok) {
+    var el = ensureNetPill();
+    el.textContent = msg;
+    if (ok) {
+      el.style.background = 'linear-gradient(135deg,#059669,#10B981)';
+      el.style.color = '#FFFFFF';
+      el.style.borderColor = '#A7F3D0';
+    } else {
+      el.style.background = 'linear-gradient(135deg,#4A2036,#8E2055)';
+      el.style.color = '#FFE066';
+      el.style.borderColor = '#FFE066';
+    }
+    el.style.opacity = '1';
+    el.style.transform = 'translateX(-50%) translateY(0)';
+    if (ok) {
+      setTimeout(function() {
+        el.style.opacity = '0';
+        el.style.transform = 'translateX(-50%) translateY(-120px)';
+      }, 2800);
+    }
+  }
+  window.addEventListener('offline', function() {
+    showNetPill('📶 Koneksi lagi goyang — data kamu aman, nyambung ulang otomatis...', false);
+  });
+  window.addEventListener('online', function() {
+    showNetPill('✅ Koneksi nyambung lagi! Melanjutkan otomatis...', true);
+    try {
+      var refreshBtn = document.getElementById('sgWaitRefreshBtn');
+      var waitModal = document.getElementById('archieStockGateModal');
+      if (refreshBtn && waitModal && !waitModal.classList.contains('hidden')) {
+        refreshBtn.click();
+      }
+    } catch (e) {}
+  });
+})();
+</script>
+
 </body>
 </html>
